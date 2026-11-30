@@ -1,10 +1,5 @@
-
 import type { EstadoSolicitud } from "./solicitudes.js";
 import type { MetodoPagoVenta } from "./ventas.js";
-
-// ==========================================
-// TIPOS GENERALES DE REPORTES
-// ==========================================
 
 export interface PeriodoReporte {
   fecha_inicio: string;
@@ -20,10 +15,6 @@ export type TipoReporte =
 export type OrigenVenta =
   | "PRESENCIAL"
   | "SOLICITUD";
-
-// ==========================================
-// REPORTE DE VENTAS
-// ==========================================
 
 export interface ResumenReporteVentas {
   total_ventas: number;
@@ -78,10 +69,6 @@ export interface ReporteVentas {
   ventas_por_categoria: VentaCategoriaReporte[];
   ventas: VentaDetalleReporte[];
 }
-
-// ==========================================
-// REPORTE DE INVENTARIO
-// ==========================================
 
 export type EstadoStockReporte =
   | "NORMAL"
@@ -139,10 +126,6 @@ export interface ReporteInventario {
   movimientos: MovimientoInventarioReporte[];
 }
 
-// ==========================================
-// REPORTE DE CAJA
-// ==========================================
-
 export type EstadoCajaReporte =
   | "ABIERTA"
   | "CERRADA";
@@ -195,10 +178,6 @@ export interface ReporteCaja {
   movimientos: MovimientoCajaReporte[];
 }
 
-// ==========================================
-// REPORTE DE SOLICITUDES
-// ==========================================
-
 export type EstadoCancelacionReporte =
   | "NINGUNA"
   | "SOLICITADA"
@@ -246,10 +225,6 @@ export interface ReporteSolicitudes {
   solicitudes_por_estado: SolicitudEstadoReporte[];
   solicitudes: SolicitudDetalleReporte[];
 }
-
-// ==========================================
-// RESPUESTA GENERAL DE LA API
-// ==========================================
 
 export interface RespuestaReporte<T> {
   mensaje: string;

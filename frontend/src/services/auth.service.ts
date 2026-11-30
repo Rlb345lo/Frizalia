@@ -1,9 +1,5 @@
 const API_URL = "http://localhost:3000/api/auth";
 
-// ==========================================
-// TIPOS DE AUTENTICACIÓN
-// ==========================================
-
 export type RolUsuario = "CLIENTE" | "EMPLEADO" | "ADMINISTRADOR";
 
 export interface LoginDatos {
@@ -25,10 +21,6 @@ export interface LoginRespuesta {
   usuario: UsuarioAutenticado;
 }
 
-// ==========================================
-// CLASE PARA ERRORES HTTP
-// ==========================================
-
 export class ErrorHTTP extends Error {
   readonly status: number;
 
@@ -39,10 +31,6 @@ export class ErrorHTTP extends Error {
     this.status = status;
   }
 }
-
-// ==========================================
-// MANEJO DE RESPUESTAS
-// ==========================================
 
 async function procesarRespuesta<T>(respuesta: Response): Promise<T> {
   let resultado: unknown;
@@ -78,10 +66,6 @@ async function procesarRespuesta<T>(respuesta: Response): Promise<T> {
   return resultado as T;
 }
 
-// ==========================================
-// INICIAR SESIÓN
-// ==========================================
-
 export async function iniciarSesion(
   datos: LoginDatos,
 ): Promise<LoginRespuesta> {
@@ -102,10 +86,6 @@ export async function iniciarSesion(
   return procesarRespuesta<LoginRespuesta>(respuesta);
 }
 
-// ==========================================
-// OBTENER PERFIL AUTENTICADO
-// ==========================================
-
 export async function obtenerPerfil(
   token: string,
 ): Promise<UsuarioAutenticado> {
@@ -124,10 +104,6 @@ export async function obtenerPerfil(
 
   return procesarRespuesta<UsuarioAutenticado>(respuesta);
 }
-
-// ==========================================
-// COMPROBAR ACCESO ADMINISTRATIVO
-// ==========================================
 
 export function tieneAccesoAdministrativo(
   usuario: UsuarioAutenticado,
@@ -155,4 +131,21 @@ export async function registrarAdministrador(datos: RegistroAdminDatos): Promise
     throw new Error("No se pudo conectar con el servidor de Frizalia.");
   }
   return procesarRespuesta<{ mensaje: string; usuario: UsuarioAutenticado }>(respuesta);
+}
+
+export interface PerfilDatos {
+  nombre: string;
+  correo: string;
+  telefono: string;
+  passwordActual: string;
+  passwordNueva?: string;
+}
+
+export async function actualizarPerfil(token: string, datos: PerfilDatos): Promise<UsuarioAutenticado> {
+  const respuesta = await fetch(`${API_URL}/perfil`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify(datos),
+  });
+  return procesarRespuesta<UsuarioAutenticado>(respuesta);
 }

@@ -1,9 +1,4 @@
-
- // ==========================================
- // FRIZALIA - TIPOS DE SOLICITUDES
- // ==========================================
-
- // Estados que puede tener un pedido
+// Estados que puede tener un pedido
  export type EstadoSolicitud =
    | "PENDIENTE"
    | "ACEPTADA"
@@ -19,10 +14,6 @@
    | "SOLICITADA"
    | "APROBADA"
    | "RECHAZADA";
-
- // ==========================================
- // DETALLE DE PRODUCTOS
- // ==========================================
 
  // Producto enviado desde Flutter al crear pedido
  export interface ProductoSolicitado {
@@ -46,10 +37,6 @@
    nombre_producto: string;
  }
 
- // ==========================================
- // SOLICITUD COMPLETA
- // ==========================================
-
  export interface Solicitud {
    id_solicitud: number;
    id_usuario: number;
@@ -71,27 +58,15 @@
    productos: DetalleSolicitudPublico[];
  }
 
- // ==========================================
- // DATOS PARA CREAR UNA SOLICITUD
- // ==========================================
-
  export interface CrearSolicitud {
    productos: ProductoSolicitado[];
    minutos_llegada: number;
  }
 
- // ==========================================
- // CAMBIOS DE ESTADO
- // ==========================================
-
  export interface ActualizarEstadoSolicitud {
    estado: EstadoSolicitud;
    motivo_rechazo?: string;
  }
-
- // ==========================================
- // CANCELACIONES
- // ==========================================
 
  // Cliente solicita cancelar su pedido
  export interface SolicitarCancelacion {
@@ -103,27 +78,14 @@
    aprobar: boolean;
  }
 
- // ==========================================
- // RESULTADOS DE OPERACIONES
- // ==========================================
-
  export interface ResultadoSolicitud {
    mensaje: string;
    solicitud: SolicitudConDetalles;
  }
 
- // ==========================================
-// COBRO DE SOLICITUDES
-// ==========================================
-
 export interface CobrarSolicitud {
   monto_recibido: number;
 }
-
-// ==========================================
-// INFORMACIÓN DEL CLIENTE
-// PANEL ADMINISTRATIVO
-// ==========================================
 
 export interface SolicitudAdministrativa
   extends SolicitudConDetalles {

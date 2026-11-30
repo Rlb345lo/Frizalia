@@ -25,16 +25,8 @@ import type {
   VentaConDetalles,
 } from "../types/ventas.js";
 
-// ==========================================
-// CONSTANTES
-// ==========================================
-
 const MAXIMO_CENTAVOS = 9_999_999_999;
 const MAXIMO_PRODUCTOS = 100;
-
-// ==========================================
-// ERROR DE NEGOCIO
-// ==========================================
 
 export class ErrorVenta extends Error {
   constructor(
@@ -45,10 +37,6 @@ export class ErrorVenta extends Error {
     this.name = "ErrorVenta";
   }
 }
-
-// ==========================================
-// UTILIDADES MONETARIAS
-// ==========================================
 
 // Convierte un DECIMAL de MySQL a centavos.
 // Ejemplo: "25.50" -> 2550
@@ -102,10 +90,6 @@ function numeroACentavos(valor: number): number {
 
   return centavos;
 }
-
-// ==========================================
-// VALIDAR CARRITO
-// ==========================================
 
 function validarCarrito(datos: NuevaVenta): void {
   if (!datos || typeof datos !== "object" || !Array.isArray(datos.productos)) {
@@ -161,10 +145,6 @@ function validarCarrito(datos: NuevaVenta): void {
   }
 }
 
-// ==========================================
-// GENERAR FOLIO
-// ==========================================
-
 function generarFolioVenta(): string {
   const identificador = randomUUID()
     .replaceAll("-", "")
@@ -174,17 +154,10 @@ function generarFolioVenta(): string {
   return `V-${identificador}`;
 }
 
-// ==========================================
-// REGISTRAR VENTA
-// ==========================================
-
 export async function registrarVenta(
   datos: NuevaVenta,
   idUsuario: number,
 ): Promise<ResultadoRegistroVenta> {
-  // ========================================
-  // VALIDACIONES INICIALES
-  // ========================================
 
   validarCarrito(datos);
 
@@ -204,16 +177,9 @@ export async function registrarVenta(
   let transaccionIniciada = false;
 
   try {
-    // ======================================
-    // INICIAR TRANSACCION
-    // ======================================
 
     await conexion.beginTransaction();
     transaccionIniciada = true;
-
-    // ======================================
-    // VERIFICAR CAJA ABIERTA
-    // ======================================
 
     const cajaActual = await consultarCajaAbierta(conexion);
 
@@ -236,10 +202,6 @@ export async function registrarVenta(
     if (!cajaBloqueada || cajaBloqueada.estado !== "ABIERTA") {
       throw new ErrorVenta("La caja ya no se encuentra abierta.", 409);
     }
-
-    // ======================================
-    // VALIDAR PRODUCTOS Y STOCK
-    // ======================================
 
     const productosValidados: ProductoValidadoVenta[] = [];
 
@@ -311,10 +273,6 @@ export async function registrarVenta(
       });
     }
 
-    // ======================================
-    // CALCULAR PAGO Y CAMBIO
-    // ======================================
-
     let recibidoCentavos = totalCentavos;
     let cambioCentavos = 0;
 
@@ -336,10 +294,6 @@ export async function registrarVenta(
 
     const cambio = centavosADecimal(cambioCentavos);
 
-    // ======================================
-    // REGISTRAR VENTA
-    // ======================================
-
     const folio = generarFolioVenta();
 
     const idVenta = await insertarVenta(
@@ -352,10 +306,6 @@ export async function registrarVenta(
       cambio,
       conexion,
     );
-
-    // ======================================
-    // REGISTRAR DETALLES Y DESCONTAR STOCK
-    // ======================================
 
     for (const producto of productosValidados) {
       await insertarDetalleVenta(
@@ -389,10 +339,6 @@ export async function registrarVenta(
       );
     }
 
-    // ======================================
-    // REGISTRAR INGRESO EN CAJA
-    // ======================================
-
     if (datos.metodo_pago === "EFECTIVO") {
       // Solo entra a caja el total vendido.
       // El cambio entregado no es un ingreso.
@@ -407,19 +353,11 @@ export async function registrarVenta(
       );
     }
 
-    // ======================================
-    // CONSULTAR RESULTADO
-    // ======================================
-
     const ventaCompleta = await consultarVentaCompleta(idVenta, conexion);
 
     if (!ventaCompleta) {
       throw new Error("No se pudo recuperar la venta registrada.");
     }
-
-    // ======================================
-    // CONFIRMAR TRANSACCION
-    // ======================================
 
     await conexion.commit();
     transaccionIniciada = false;
@@ -430,9 +368,6 @@ export async function registrarVenta(
       detalles: ventaCompleta.detalles,
     };
   } catch (error) {
-    // ======================================
-    // REVERTIR TRANSACCION
-    // ======================================
 
     if (transaccionIniciada) {
       try {
@@ -447,17 +382,10 @@ export async function registrarVenta(
 
     throw error;
   } finally {
-    // ======================================
-    // LIBERAR CONEXION
-    // ======================================
 
     conexion.release();
   }
 }
-
-// ==========================================
-// CONSULTAR VENTA POR ID
-// ==========================================
 
 export async function obtenerVentaPorId(
   idVenta: number,
@@ -474,10 +402,6 @@ export async function obtenerVentaPorId(
 
   return resultado;
 }
-
-// ==========================================
-// CONSULTAR HISTORIAL DE VENTAS
-// ==========================================
 
 export async function obtenerHistorialVentas(): Promise<HistorialVentas> {
   return listarHistorialVentas();

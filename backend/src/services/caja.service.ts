@@ -23,10 +23,6 @@ import type {
   ResumenCaja,
 } from "../types/caja.js";
 
-// ==========================================
-// ERRORES DEL MODULO DE CAJA
-// ==========================================
-
 export class ErrorCaja extends Error {
   constructor(
     mensaje: string,
@@ -36,10 +32,6 @@ export class ErrorCaja extends Error {
     this.name = "ErrorCaja";
   }
 }
-
-// ==========================================
-// UTILIDADES MONETARIAS
-// ==========================================
 
 const MAXIMO_CENTAVOS = 9_999_999_999;
 
@@ -108,10 +100,6 @@ function validarRangoMonetario(centavos: number): void {
   }
 }
 
-// ==========================================
-// CONSTRUIR RESUMEN DE CAJA
-// ==========================================
-
 async function construirResumenCaja(
   caja: Caja,
   conexion?: PoolConnection,
@@ -139,10 +127,6 @@ async function construirResumenCaja(
   };
 }
 
-// ==========================================
-// CONSULTAR RESUMEN DE LA CAJA ABIERTA
-// ==========================================
-
 export async function obtenerResumenCajaActual(): Promise<ResumenCaja | null> {
   const caja = await consultarCajaAbierta();
 
@@ -152,10 +136,6 @@ export async function obtenerResumenCajaActual(): Promise<ResumenCaja | null> {
 
   return construirResumenCaja(caja);
 }
-
-// ==========================================
-// CONSULTAR RESUMEN POR ID
-// ==========================================
 
 export async function obtenerResumenCajaPorId(
   idCaja: number,
@@ -170,10 +150,6 @@ export async function obtenerResumenCajaPorId(
 
   return construirResumenCaja(caja);
 }
-
-// ==========================================
-// ABRIR CAJA
-// ==========================================
 
 export async function abrirCaja(
   idUsuario: number,
@@ -242,10 +218,6 @@ export async function abrirCaja(
     }
   }
 }
-
-// ==========================================
-// CERRAR CAJA
-// ==========================================
 
 export async function cerrarCaja(
   idCaja: number,
@@ -337,10 +309,6 @@ export async function cerrarCaja(
     conexion.release();
   }
 }
-
-// ==========================================
-// HISTORIAL DE CAJAS
-// ==========================================
 
 export async function obtenerHistorialCajas(): Promise<HistorialCaja> {
   const cajas = await listarHistorialCajas();

@@ -3,10 +3,6 @@ import type { Request, Response, NextFunction } from "express";
 import { buscarUsuarioPorId } from "../repositories/auth.repository.js";
 import type { RequestAutenticada } from "./auth.middleware.js";
 
-// ==========================================
-// VERIFICAR PERMISOS DE ADMINISTRADOR
-// ==========================================
-
 export async function verificarAdministrador(
   req: RequestAutenticada,
   res: Response,

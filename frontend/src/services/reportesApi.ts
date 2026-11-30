@@ -1,4 +1,3 @@
-
 import type {
   TipoReporte,
   PeriodoReporte,
@@ -10,24 +9,12 @@ import type {
   ReporteSolicitudes,
 } from "../types/reportes";
 
-// ==========================================
-// CONFIGURACION
-// ==========================================
-
 const API_URL = "http://localhost:3000/api";
-
-// ==========================================
-// RESPUESTA DE ERROR
-// ==========================================
 
 interface RespuestaError {
   mensaje?: string;
   errores?: string[];
 }
-
-// ==========================================
-// PROCESAR RESPUESTA
-// ==========================================
 
 async function procesarRespuesta<T>(
   respuesta: Response,
@@ -48,20 +35,12 @@ async function procesarRespuesta<T>(
   return datos as T;
 }
 
-// ==========================================
-// HEADERS
-// ==========================================
-
 function obtenerHeaders(token: string): HeadersInit {
   return {
     "Content-Type": "application/json",
     Authorization: `Bearer ${token}`,
   };
 }
-
-// ==========================================
-// CONSULTA GENERAL DE REPORTES
-// ==========================================
 
 export async function obtenerReporte<
   T extends TipoReporte,
@@ -90,20 +69,12 @@ export async function obtenerReporte<
   return resultado.datos;
 }
 
-// ==========================================
-// REPORTE DE VENTAS
-// ==========================================
-
 export async function obtenerReporteVentas(
   periodo: PeriodoReporte,
   token: string,
 ): Promise<ReporteVentas> {
   return obtenerReporte("ventas", periodo, token);
 }
-
-// ==========================================
-// REPORTE DE INVENTARIO
-// ==========================================
 
 export async function obtenerReporteInventario(
   periodo: PeriodoReporte,
@@ -112,20 +83,12 @@ export async function obtenerReporteInventario(
   return obtenerReporte("inventario", periodo, token);
 }
 
-// ==========================================
-// REPORTE DE CAJA
-// ==========================================
-
 export async function obtenerReporteCaja(
   periodo: PeriodoReporte,
   token: string,
 ): Promise<ReporteCaja> {
   return obtenerReporte("caja", periodo, token);
 }
-
-// ==========================================
-// REPORTE DE SOLICITUDES
-// ==========================================
 
 export async function obtenerReporteSolicitudes(
   periodo: PeriodoReporte,

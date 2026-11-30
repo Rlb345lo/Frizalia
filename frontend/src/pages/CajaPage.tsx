@@ -23,10 +23,6 @@ import {
 
 import type { Caja, HistorialCaja, ResumenCaja } from "../types/caja";
 
-// ==========================================
-// UTILIDADES
-// ==========================================
-
 const formatoMoneda = new Intl.NumberFormat("es-MX", {
   style: "currency",
   currency: "MXN",
@@ -76,10 +72,6 @@ function obtenerMensajeError(error: unknown): string {
     : "Ocurrió un error inesperado.";
 }
 
-// ==========================================
-// TARJETA DE RESUMEN
-// ==========================================
-
 interface TarjetaResumenProps {
   titulo: string;
   valor: string;
@@ -112,16 +104,8 @@ function TarjetaResumen({
   );
 }
 
-// ==========================================
-// PANTALLA PRINCIPAL
-// ==========================================
-
 export default function CajaPage() {
   const { token } = useAuth();
-
-  // ========================================
-  // ESTADOS
-  // ========================================
 
   const [resumen, setResumen] = useState<ResumenCaja | null>(null);
 
@@ -148,10 +132,6 @@ export default function CajaPage() {
     const dialogo = dialogoRef.current;
     if (confirmacion && dialogo && !dialogo.open) dialogo.showModal();
   }, [confirmacion]);
-
-  // ========================================
-  // CONSULTAR DATOS
-  // ========================================
 
   const cargarDatos = useCallback(async () => {
     if (!token) {
@@ -181,10 +161,6 @@ export default function CajaPage() {
   useEffect(() => {
     void Promise.resolve().then(() => cargarDatos());
   }, [cargarDatos]);
-
-  // ========================================
-  // ABRIR CAJA
-  // ========================================
 
   async function handleAbrirCaja(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -216,10 +192,6 @@ export default function CajaPage() {
       setProcesando(false);
     }
   }
-
-  // ========================================
-  // CERRAR CAJA
-  // ========================================
 
   function handleCerrarCaja(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -278,10 +250,6 @@ export default function CajaPage() {
     }
   }
 
-  // ========================================
-  // HISTORIAL
-  // ========================================
-
   function renderizarCajaHistorial(caja: Caja) {
     return (
       <tr
@@ -326,10 +294,6 @@ export default function CajaPage() {
       </tr>
     );
   }
-
-  // ========================================
-  // INTERFAZ
-  // ========================================
 
   return (
     <div className="space-y-6">

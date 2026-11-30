@@ -18,20 +18,12 @@ import type {
   TipoMovimientoInventario,
 } from "../../types/inventario";
 
-// ==========================================
-// PROPIEDADES DEL COMPONENTE
-// ==========================================
-
 interface MovimientoInventarioModalProps {
   producto: ProductoInventario;
   token: string;
   onCerrar: () => void;
   onMovimientoRegistrado: () => void | Promise<void>;
 }
-
-// ==========================================
-// TIPOS DEL FORMULARIO
-// ==========================================
 
 interface FormularioMovimiento {
   tipo: TipoMovimientoInventario;
@@ -47,19 +39,12 @@ function crearFormularioInicial(): FormularioMovimiento {
   };
 }
 
-// ==========================================
-// COMPONENTE
-// ==========================================
-
 export default function MovimientoInventarioModal({
   producto,
   token,
   onCerrar,
   onMovimientoRegistrado,
 }: MovimientoInventarioModalProps) {
-  // ========================================
-  // ESTADOS
-  // ========================================
 
   const [formulario, setFormulario] = useState<FormularioMovimiento>(
     crearFormularioInicial,
@@ -68,10 +53,6 @@ export default function MovimientoInventarioModal({
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [movimientoConfirmado, setMovimientoConfirmado] = useState(false);
-
-  // ========================================
-  // VALIDACIONES
-  // ========================================
 
   const cantidad = Number(formulario.cantidad);
   const motivo = formulario.motivo.trim();
@@ -93,10 +74,6 @@ export default function MovimientoInventarioModal({
 
   const puedeGuardar = formularioValido && !guardando && !movimientoConfirmado;
 
-  // ========================================
-  // CALCULAR STOCK PREVISTO
-  // ========================================
-
   const stockPrevisto = cantidadValida
     ? formulario.tipo === "ENTRADA"
       ? producto.stock + cantidad
@@ -109,10 +86,6 @@ export default function MovimientoInventarioModal({
     Number.isSafeInteger(stockPrevisto) &&
     stockPrevisto >= 0 &&
     stockPrevisto <= 2147483647;
-
-  // ========================================
-  // ACTUALIZAR CAMPOS
-  // ========================================
 
   function actualizarCampo(campo: keyof FormularioMovimiento, valor: string) {
     if (guardando || movimientoConfirmado) return;
@@ -127,18 +100,10 @@ export default function MovimientoInventarioModal({
     }
   }
 
-  // ========================================
-  // CERRAR MODAL
-  // ========================================
-
   function cerrarModal() {
     if (guardando) return;
     onCerrar();
   }
-
-  // ========================================
-  // GUARDAR MOVIMIENTO
-  // ========================================
 
   async function guardarMovimiento(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
@@ -177,10 +142,6 @@ export default function MovimientoInventarioModal({
       setGuardando(false);
     }
   }
-
-  // ========================================
-  // INTERFAZ
-  // ========================================
 
   return (
     <div

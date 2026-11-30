@@ -28,10 +28,6 @@ import type {
   CategoriaInventario,
 } from "../types/inventario";
 
-// ==========================================
-// CONSTANTES
-// ==========================================
-
 type FiltroInventario = "todos" | "bajo" | "agotados";
 
 const formatoMoneda = new Intl.NumberFormat("es-MX", {
@@ -39,20 +35,9 @@ const formatoMoneda = new Intl.NumberFormat("es-MX", {
   currency: "MXN",
 });
 
-// ==========================================
-// COMPONENTE
-// ==========================================
-
 export default function InventarioPage() {
-  // ========================================
-  // AUTENTICACIÓN
-  // ========================================
 
   const { token } = useAuth();
-
-  // ========================================
-  // ESTADOS
-  // ========================================
 
   const [productos, setProductos] = useState<ProductoInventario[]>([]);
   const [categorias, setCategorias] = useState<CategoriaInventario[]>([]);
@@ -95,10 +80,6 @@ export default function InventarioPage() {
   const [actualizando, setActualizando] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // ========================================
-  // ACTUALIZAR INVENTARIO
-  // ========================================
-
   const cargarInventario = useCallback(async () => {
     try {
       setActualizando(true);
@@ -124,10 +105,6 @@ export default function InventarioPage() {
       setActualizando(false);
     }
   }, []);
-
-  // ========================================
-  // CARGA INICIAL
-  // ========================================
 
   useEffect(() => {
     let activo = true;
@@ -166,25 +143,13 @@ export default function InventarioPage() {
     };
   }, []);
 
-  // ========================================
-  // ACTUALIZAR DESPUÉS DE UNA OPERACIÓN
-  // ========================================
-
   async function manejarInventarioActualizado() {
     await cargarInventario();
   }
 
-  // ========================================
-  // CATEGORÍAS ACTIVAS
-  // ========================================
-
   const categoriasActivas = useMemo(() => {
     return categorias.filter((categoria) => categoria.activa === 1);
   }, [categorias]);
-
-  // ========================================
-  // ESTADÍSTICAS GENERALES
-  // ========================================
 
   const estadisticas = useMemo(() => {
     const activos = productos.filter((producto) => producto.disponible === 1);
@@ -206,10 +171,6 @@ export default function InventarioPage() {
       unidades,
     };
   }, [productos]);
-
-  // ========================================
-  // FILTRAR PRODUCTOS
-  // ========================================
 
   const productosFiltrados = useMemo(() => {
     const texto = busqueda.trim().toLowerCase();
@@ -235,15 +196,8 @@ export default function InventarioPage() {
     });
   }, [productos, busqueda, filtro, categoriaSeleccionada]);
 
-  // ========================================
-  // INTERFAZ
-  // ========================================
-
   return (
     <div className="space-y-7">
-      {/* ======================================
-          ENCABEZADO
-      ====================================== */}
 
       <section className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -305,10 +259,6 @@ export default function InventarioPage() {
         </div>
       </section>
 
-      {/* ======================================
-          TARJETAS DE ESTADÍSTICAS
-      ====================================== */}
-
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
           {
@@ -353,10 +303,6 @@ export default function InventarioPage() {
         })}
       </section>
 
-      {/* ======================================
-          MENSAJE DE ERROR
-      ====================================== */}
-
       {error && (
         <div
           role="alert"
@@ -369,10 +315,6 @@ export default function InventarioPage() {
           <p className="mt-1 text-sm text-frizalia-muted">{error}</p>
         </div>
       )}
-
-      {/* ======================================
-          CATÁLOGO DE PRODUCTOS
-      ====================================== */}
 
       <section className="overflow-hidden rounded-2xl border border-frizalia-soft-pink bg-white shadow-sm">
         {/* FILTROS POR CATEGORÍA */}
@@ -454,10 +396,6 @@ export default function InventarioPage() {
             </select>
           </div>
         </div>
-
-        {/* ======================================
-            TABLA DE PRODUCTOS
-        ====================================== */}
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1100px] text-left text-sm">
@@ -568,10 +506,6 @@ export default function InventarioPage() {
                         </span>
                       </td>
 
-                      {/* ==================================
-                          ACCIONES DEL PRODUCTO
-                      ================================== */}
-
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-2">
                           {/* EDITAR */}
@@ -620,10 +554,6 @@ export default function InventarioPage() {
         </div>
       </section>
 
-      {/* ======================================
-          MODAL NUEVO PRODUCTO
-      ====================================== */}
-
       {token && (
         <NuevoProductoModal
           abierto={modalNuevoProductoAbierto}
@@ -633,10 +563,6 @@ export default function InventarioPage() {
           onProductoCreado={manejarInventarioActualizado}
         />
       )}
-
-      {/* ======================================
-          MODAL EDITAR PRODUCTO
-      ====================================== */}
 
       {token && productoEnEdicion && (
         <EditarProductoModal
@@ -649,10 +575,6 @@ export default function InventarioPage() {
         />
       )}
 
-      {/* ======================================
-          MODAL MOVIMIENTO DE STOCK
-      ====================================== */}
-
       {token && productoEnMovimiento && (
         <MovimientoInventarioModal
           key={productoEnMovimiento.id_producto}
@@ -663,10 +585,6 @@ export default function InventarioPage() {
         />
       )}
 
-      {/* ======================================
-          NUEVO: MODAL HISTORIAL
-      ====================================== */}
-
       {token && productoEnHistorial && (
         <HistorialInventarioModal
           key={productoEnHistorial.id_producto}
@@ -675,10 +593,6 @@ export default function InventarioPage() {
           onCerrar={() => setProductoEnHistorial(null)}
         />
       )}
-
-      {/* ======================================
-          MODAL REABASTECIMIENTO MÚLTIPLE
-      ====================================== */}
 
       {token && modalReabastecimientoAbierto && (
         <ReabastecimientoMultipleModal

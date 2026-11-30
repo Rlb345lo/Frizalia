@@ -21,36 +21,20 @@ import { obtenerResumenDashboard } from "../services/dashboardApi";
 
 import type { ResumenDashboard } from "../services/dashboardApi";
 
-// ==========================================
-// FORMATO DE MONEDA
-// ==========================================
-
 const formatoMoneda = new Intl.NumberFormat("es-MX", {
   style: "currency",
   currency: "MXN",
   maximumFractionDigits: 2,
 });
 
-// ==========================================
-// COMPONENTE DASHBOARD
-// ==========================================
-
 export default function DashboardPage() {
   const { usuario, token, verificando } = useAuth();
-
-  // ========================================
-  // ESTADOS
-  // ========================================
 
   const [resumen, setResumen] = useState<ResumenDashboard | null>(null);
 
   const [cargando, setCargando] = useState(true);
   const [actualizando, setActualizando] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  // ========================================
-  // ACTUALIZACIÓN MANUAL
-  // ========================================
 
   const cargarDashboard = useCallback(async () => {
     if (!token) {
@@ -76,10 +60,6 @@ export default function DashboardPage() {
       setActualizando(false);
     }
   }, [token]);
-
-  // ========================================
-  // CARGAR DATOS AL ENTRAR AL DASHBOARD
-  // ========================================
 
   useEffect(() => {
     if (verificando || !token) {
@@ -127,15 +107,8 @@ export default function DashboardPage() {
 
   const sinDatos = cargando || verificando ? "..." : "—";
 
-  // ========================================
-  // RENDERIZAR DASHBOARD
-  // ========================================
-
   return (
     <div className="space-y-7">
-      {/* ======================================
-          BIENVENIDA
-      ====================================== */}
 
       <section className="flex flex-wrap items-center gap-3">
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-frizalia-soft-pink">
@@ -152,10 +125,6 @@ export default function DashboardPage() {
           </p>
         </div>
       </section>
-
-      {/* ======================================
-          ESTADÍSTICAS PRINCIPALES
-      ====================================== */}
 
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -190,10 +159,6 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* ==================================
-            MENSAJE DE ERROR
-        ================================== */}
-
         {error && (
           <div
             role="alert"
@@ -215,19 +180,11 @@ export default function DashboardPage() {
           </div>
         )}
 
-        {/* ==================================
-            INDICADOR DE CARGA
-        ================================== */}
-
         {(cargando || verificando) && (
           <p role="status" className="text-sm text-frizalia-muted">
             Cargando estadísticas del negocio...
           </p>
         )}
-
-        {/* ==================================
-            TARJETAS DE ESTADÍSTICAS
-        ================================== */}
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
@@ -270,10 +227,6 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      {/* ======================================
-          GRÁFICO DE VENTAS SEMANALES
-      ====================================== */}
-
       <StatCard
         titulo="Efectivo esperado en caja"
         valor={resumen ? (resumen.cajaActual ? formatoMoneda.format(resumen.cajaActual.efectivoEsperado) : "Caja cerrada") : sinDatos}
@@ -283,10 +236,6 @@ export default function DashboardPage() {
       />
 
       {resumen && <SalesChart ventas={resumen.ventasSemanales} />}
-
-      {/* ======================================
-          INVENTARIO Y SOLICITUDES
-      ====================================== */}
 
       {resumen && (
         <section className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">

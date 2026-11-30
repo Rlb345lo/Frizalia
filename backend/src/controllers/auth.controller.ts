@@ -1,4 +1,3 @@
-
 import type { Request, Response } from "express";
 
 import {
@@ -6,16 +5,13 @@ import {
   registrarAdministrador,
   iniciarSesion,
   obtenerPerfil,
+  actualizarPerfil,
   ErrorAuth,
 } from "../services/auth.service.js";
 
 import type {
   RequestAutenticada,
 } from "../middlewares/auth.middleware.js";
-
-// ==========================================
-// MANEJO DE ERRORES
-// ==========================================
 
 function responderError(
   error: unknown,
@@ -35,10 +31,6 @@ function responderError(
   });
 }
 
-// ==========================================
-// REGISTRAR CLIENTE
-// ==========================================
-
 export async function registro(
   req: Request,
   res: Response
@@ -52,10 +44,6 @@ export async function registro(
   }
 }
 
-// ==========================================
-// INICIAR SESIÓN
-// ==========================================
-
 export async function login(
   req: Request,
   res: Response
@@ -68,10 +56,6 @@ export async function login(
     responderError(error, res);
   }
 }
-
-// ==========================================
-// CONSULTAR PERFIL
-// ==========================================
 
 export async function perfil(
   req: RequestAutenticada,
@@ -100,4 +84,11 @@ export async function registroAdmin(req: Request, res: Response): Promise<void> 
   } catch (error) {
     responderError(error, res);
   }
+}
+
+export async function editarPerfil(req: RequestAutenticada, res: Response): Promise<void> {
+  try {
+    if (!req.idUsuario) { res.status(401).json({ mensaje: "No autenticado" }); return; }
+    res.json(await actualizarPerfil(req.idUsuario, req.body));
+  } catch (error) { responderError(error, res); }
 }

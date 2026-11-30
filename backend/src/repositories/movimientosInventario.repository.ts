@@ -6,10 +6,6 @@ import { pool } from "../config/database.js";
 
 import type { TipoMovimientoInventario } from "../types/inventario.js";
 
-// ==========================================
-// DATOS PARA REGISTRAR UN MOVIMIENTO
-// ==========================================
-
 export interface DatosMovimientoInventario {
   id_producto: number;
   id_usuario: number;
@@ -18,10 +14,6 @@ export interface DatosMovimientoInventario {
   cantidad: number;
   motivo: string;
 }
-
-// ==========================================
-// ESTRUCTURA DEL HISTORIAL
-// ==========================================
 
 export interface MovimientoInventarioDetalle extends RowDataPacket {
   id_movimiento: number;
@@ -34,10 +26,6 @@ export interface MovimientoInventarioDetalle extends RowDataPacket {
   motivo: string;
   fecha_movimiento: Date;
 }
-
-// ==========================================
-// INSERTAR MOVIMIENTO
-// ==========================================
 
 export async function insertarMovimientoInventario(
   datos: DatosMovimientoInventario,
@@ -68,17 +56,9 @@ export async function insertarMovimientoInventario(
   return resultado.insertId;
 }
 
-// ==========================================
-// OBTENER CONEXIÓN PARA TRANSACCIONES
-// ==========================================
-
 export async function obtenerConexionInventario(): Promise<PoolConnection> {
   return pool.getConnection();
 }
-
-// ==========================================
-// CONSULTAR HISTORIAL GENERAL
-// ==========================================
 
 export async function listarMovimientosInventario(): Promise<
   MovimientoInventarioDetalle[]
@@ -106,10 +86,6 @@ export async function listarMovimientosInventario(): Promise<
 
   return movimientos;
 }
-
-// ==========================================
-// CONSULTAR HISTORIAL POR PRODUCTO
-// ==========================================
 
 export async function listarMovimientosPorProducto(
   idProducto: number,

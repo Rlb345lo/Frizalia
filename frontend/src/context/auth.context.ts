@@ -14,6 +14,7 @@ export interface AuthContextType {
 
   guardarSesion: (respuesta: LoginRespuesta, recordarme: boolean) => void;
 
+  actualizarUsuario: (usuario: UsuarioAutenticado) => void;
   cerrarSesion: () => void;
   reintentarVerificacion: () => Promise<void>;
 }

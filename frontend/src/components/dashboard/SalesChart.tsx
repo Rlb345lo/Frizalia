@@ -1,9 +1,4 @@
-
 import { ChartColumnIncreasing } from "lucide-react";
-
-// ==========================================
-// TIPOS
-// ==========================================
 
 export interface VentaDiaria {
   dia: string;
@@ -16,20 +11,12 @@ interface SalesChartProps {
   descripcion?: string;
 }
 
-// ==========================================
-// FORMATO DE MONEDA
-// ==========================================
-
 const formatoMoneda = new Intl.NumberFormat("es-MX", {
   style: "currency",
   currency: "MXN",
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
-
-// ==========================================
-// COMPONENTE SALES CHART
-// ==========================================
 
 export default function SalesChart({
   ventas,
@@ -50,10 +37,6 @@ export default function SalesChart({
 
   return (
     <section className="rounded-3xl border border-frizalia-soft-pink bg-white p-5 shadow-sm sm:p-6">
-
-      {/* ======================================
-          ENCABEZADO
-      ====================================== */}
 
       <div className="flex flex-wrap items-start justify-between gap-4">
 
@@ -90,10 +73,6 @@ export default function SalesChart({
         </div>
 
       </div>
-
-      {/* ======================================
-          GRÁFICO
-      ====================================== */}
 
       {ventas.length > 0 ? (
         <div className="mt-8">

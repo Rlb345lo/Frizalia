@@ -11,15 +11,7 @@ import { verificarToken } from "../middlewares/auth.middleware.js";
 
 import { verificarAdministrador } from "../middlewares/admin.middleware.js";
 
-// ==========================================
-// CONFIGURACIÓN DEL ROUTER
-// ==========================================
-
 const router = Router();
-
-// ==========================================
-// PROTEGER TODAS LAS RUTAS
-// ==========================================
 
 // Todas las solicitudes requieren:
 // 1. Un token JWT válido.
@@ -27,25 +19,13 @@ const router = Router();
 
 router.use(verificarToken, verificarAdministrador);
 
-// ==========================================
-// CONSULTAR HISTORIAL GENERAL
-// ==========================================
-
 // GET /api/movimientos-inventario
 
 router.get("/", obtenerMovimientosInventario);
 
-// ==========================================
-// CONSULTAR HISTORIAL POR PRODUCTO
-// ==========================================
-
 // GET /api/movimientos-inventario/producto/:id
 
 router.get("/producto/:id", obtenerMovimientosPorProducto);
-
-// ==========================================
-// REGISTRAR REABASTECIMIENTO MÚLTIPLE
-// ==========================================
 
 // POST /api/movimientos-inventario/reabastecimiento-multiple
 //
@@ -57,16 +37,8 @@ router.get("/producto/:id", obtenerMovimientosPorProducto);
 
 router.post("/reabastecimiento-multiple", registrarReabastecimientoMultiple);
 
-// ==========================================
-// REGISTRAR MOVIMIENTO INDIVIDUAL
-// ==========================================
-
 // POST /api/movimientos-inventario
 
 router.post("/", registrarMovimiento);
-
-// ==========================================
-// EXPORTAR ROUTER
-// ==========================================
 
 export default router;

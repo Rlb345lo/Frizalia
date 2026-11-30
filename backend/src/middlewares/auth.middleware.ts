@@ -1,4 +1,3 @@
-
 import type {
   Request,
   Response,
@@ -8,17 +7,9 @@ import type {
 import jwt from "jsonwebtoken";
 import type { JwtPayload } from "jsonwebtoken";
 
-// ==========================================
-// PETICIÓN CON USUARIO AUTENTICADO
-// ==========================================
-
 export interface RequestAutenticada extends Request {
   idUsuario?: number;
 }
-
-// ==========================================
-// VERIFICAR TOKEN JWT
-// ==========================================
 
 export function verificarToken(
   req: RequestAutenticada,

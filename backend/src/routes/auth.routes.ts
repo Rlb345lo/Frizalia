@@ -1,4 +1,3 @@
-
 import { Router } from "express";
 
 import {
@@ -6,15 +5,12 @@ import {
   registroAdmin,
   login,
   perfil,
+  editarPerfil,
 } from "../controllers/auth.controller.js";
 
 import {
   verificarToken,
 } from "../middlewares/auth.middleware.js";
-
-// ==========================================
-// RUTAS DE AUTENTICACIÓN
-// ==========================================
 
 const router = Router();
 
@@ -27,5 +23,7 @@ router.post("/login", login);
 
 // Consultar perfil del usuario autenticado
 router.get("/perfil", verificarToken, perfil);
+
+router.patch("/perfil", verificarToken, editarPerfil);
 
 export default router;

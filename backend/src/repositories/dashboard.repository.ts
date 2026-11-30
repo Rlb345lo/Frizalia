@@ -1,10 +1,6 @@
 import type { RowDataPacket } from "mysql2";
 import { pool } from "../config/database.js";
 
-// ==========================================
-// TIPOS DE DATOS
-// ==========================================
-
 export interface ProductoStockBajo {
   id: number;
   nombre: string;
@@ -41,10 +37,6 @@ export interface ResumenDashboard {
   solicitudesRecientes: SolicitudReciente[];
 }
 
-// ==========================================
-// PRODUCTOS ACTIVOS
-// ==========================================
-
 export async function contarProductosActivos(): Promise<number> {
   const [rows] = await pool.execute<(RowDataPacket & { total: number })[]>(
     `SELECT COUNT(*) AS total
@@ -55,10 +47,6 @@ export async function contarProductosActivos(): Promise<number> {
   return Number(rows[0]?.total ?? 0);
 }
 
-// ==========================================
-// SOLICITUDES PENDIENTES
-// ==========================================
-
 export async function contarSolicitudesPendientes(): Promise<number> {
   const [rows] = await pool.execute<(RowDataPacket & { total: number })[]>(
     `SELECT COUNT(*) AS total
@@ -68,10 +56,6 @@ export async function contarSolicitudesPendientes(): Promise<number> {
 
   return Number(rows[0]?.total ?? 0);
 }
-
-// ==========================================
-// PRODUCTOS CON STOCK BAJO
-// ==========================================
 
 export async function obtenerProductosStockBajo(): Promise<
   ProductoStockBajo[]
@@ -90,10 +74,6 @@ export async function obtenerProductosStockBajo(): Promise<
     id, nombre, presentacion, stockActual, stockMinimo,
   }));
 }
-
-// ==========================================
-// SOLICITUDES RECIENTES
-// ==========================================
 
 export async function obtenerSolicitudesRecientes(): Promise<
   SolicitudReciente[]
@@ -114,10 +94,6 @@ export async function obtenerSolicitudesRecientes(): Promise<
 
   return rows;
 }
-
-// ==========================================
-// VENTAS DE LOS ÚLTIMOS SIETE DÍAS
-// ==========================================
 
 async function obtenerVentasDashboard(): Promise<{
   ventasHoy: number;
@@ -156,10 +132,6 @@ async function obtenerVentasDashboard(): Promise<{
   };
 }
 
-// ==========================================
-// ESTADO DE CAJA Y EFECTIVO ESPERADO
-// ==========================================
-
 async function obtenerCajaDashboard(): Promise<CajaDashboard | null> {
   const [rows] = await pool.execute<
     (RowDataPacket & { idCaja: number; efectivoEsperado: string | number })[]
@@ -179,10 +151,6 @@ async function obtenerCajaDashboard(): Promise<CajaDashboard | null> {
   const caja = rows[0];
   return caja ? { idCaja: caja.idCaja, efectivoEsperado: Number(caja.efectivoEsperado) } : null;
 }
-
-// ==========================================
-// RESUMEN GENERAL DEL DASHBOARD
-// ==========================================
 
 export async function obtenerResumenDashboard(): Promise<ResumenDashboard> {
   const [

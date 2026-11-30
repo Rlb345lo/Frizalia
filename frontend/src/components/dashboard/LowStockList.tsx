@@ -1,9 +1,4 @@
-
 import { AlertTriangle, PackageCheck } from "lucide-react";
-
-// ==========================================
-// TIPOS
-// ==========================================
 
 export interface ProductoStockBajo {
   id: number;
@@ -17,19 +12,11 @@ interface LowStockListProps {
   productos: ProductoStockBajo[];
 }
 
-// ==========================================
-// COMPONENTE LOW STOCK LIST
-// ==========================================
-
 export default function LowStockList({
   productos,
 }: LowStockListProps) {
   return (
     <section className="rounded-3xl border border-frizalia-soft-pink bg-white p-5 shadow-sm sm:p-6">
-
-      {/* ======================================
-          ENCABEZADO
-      ====================================== */}
 
       <div className="flex items-center gap-3">
         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-frizalia-soft-pink">
@@ -49,10 +36,6 @@ export default function LowStockList({
           </p>
         </div>
       </div>
-
-      {/* ======================================
-          LISTA DE PRODUCTOS
-      ====================================== */}
 
       {productos.length > 0 ? (
         <div className="mt-6 space-y-5">
@@ -116,10 +99,6 @@ export default function LowStockList({
                   </div>
 
                 </div>
-
-                {/* ======================================
-                    BARRA DE EXISTENCIAS
-                ====================================== */}
 
                 <div
                   role="progressbar"

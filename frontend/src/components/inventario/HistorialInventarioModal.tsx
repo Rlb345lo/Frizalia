@@ -20,19 +20,11 @@ import type {
   TipoMovimientoInventario,
 } from "../../types/inventario";
 
-// ==========================================
-// PROPIEDADES DEL MODAL
-// ==========================================
-
 interface HistorialInventarioModalProps {
   producto: ProductoInventario;
   token: string;
   onCerrar: () => void;
 }
-
-// ==========================================
-// FUNCIONES AUXILIARES
-// ==========================================
 
 function formatearFecha(fecha: string): string {
   const fechaMovimiento = new Date(fecha);
@@ -88,28 +80,17 @@ function formatearCantidad(movimiento: MovimientoInventario): string {
   }
 }
 
-// ==========================================
-// COMPONENTE PRINCIPAL
-// ==========================================
-
 export default function HistorialInventarioModal({
   producto,
   token,
   onCerrar,
 }: HistorialInventarioModalProps) {
-  // ========================================
-  // ESTADOS
-  // ========================================
 
   const [movimientos, setMovimientos] = useState<MovimientoInventario[]>([]);
 
   const [cargando, setCargando] = useState(true);
   const [actualizando, setActualizando] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  // ========================================
-  // CARGA INICIAL
-  // ========================================
 
   useEffect(() => {
     let activo = true;
@@ -147,10 +128,6 @@ export default function HistorialInventarioModal({
     };
   }, [producto.id_producto, token]);
 
-  // ========================================
-  // ACTUALIZAR HISTORIAL
-  // ========================================
-
   async function actualizarHistorial() {
     if (actualizando || cargando) return;
 
@@ -175,19 +152,11 @@ export default function HistorialInventarioModal({
     }
   }
 
-  // ========================================
-  // ORDENAR MOVIMIENTOS
-  // ========================================
-
   const movimientosOrdenados = useMemo(() => {
     return [...movimientos].sort(
       (primero, segundo) => segundo.id_movimiento - primero.id_movimiento,
     );
   }, [movimientos]);
-
-  // ========================================
-  // ESTADÍSTICAS
-  // ========================================
 
   const estadisticas = useMemo(() => {
     return {
@@ -205,10 +174,6 @@ export default function HistorialInventarioModal({
     };
   }, [movimientos]);
 
-  // ========================================
-  // INTERFAZ
-  // ========================================
-
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
@@ -220,9 +185,6 @@ export default function HistorialInventarioModal({
         aria-labelledby="historial-inventario-titulo"
         className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-frizalia-soft-pink bg-white shadow-xl"
       >
-        {/* ==================================
-            ENCABEZADO
-        ================================== */}
 
         <div className="flex items-start justify-between gap-4 border-b border-frizalia-soft-pink p-6">
           <div className="flex items-center gap-3">
@@ -253,10 +215,6 @@ export default function HistorialInventarioModal({
             <X size={20} />
           </button>
         </div>
-
-        {/* ==================================
-            CONTENIDO
-        ================================== */}
 
         <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-6">
           {/* INFORMACIÓN DEL PRODUCTO */}
@@ -481,10 +439,6 @@ export default function HistorialInventarioModal({
             movimientos registrados.
           </p>
         </div>
-
-        {/* ==================================
-            PIE DEL MODAL
-        ================================== */}
 
         <div className="flex justify-end border-t border-frizalia-soft-pink bg-white p-5">
           <button

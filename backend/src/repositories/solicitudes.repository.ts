@@ -10,10 +10,6 @@ import type {
   SolicitudAdministrativa,
 } from "../types/solicitudes.js";
 
-// ==========================================
-// FORMATEAR FECHA PARA MYSQL
-// ==========================================
-
 function formatearFechaMySQL(fecha: Date): string {
   const dosDigitos = (valor: number): string => String(valor).padStart(2, "0");
 
@@ -26,10 +22,6 @@ function formatearFechaMySQL(fecha: Date): string {
 
   return `${anio}-${mes}-${dia} ${horas}:${minutos}:${segundos}`;
 }
-
-// ==========================================
-// TIPOS INTERNOS DEL REPOSITORIO
-// ==========================================
 
 export interface ProductoPedidoDB extends RowDataPacket {
   id_producto: number;
@@ -53,10 +45,6 @@ type SolicitudAdministrativaRow = Omit<SolicitudAdministrativa, "productos"> & R
 
 type DetalleSolicitudRow = DetalleSolicitudPublico & RowDataPacket;
 
-// ==========================================
-// BUSCAR PRODUCTO POR ID
-// ==========================================
-
 export async function buscarProductoPedido(
   idProducto: number,
 ): Promise<ProductoPedidoDB | null> {
@@ -76,10 +64,6 @@ export async function buscarProductoPedido(
 
   return filas[0] ?? null;
 }
-
-// ==========================================
-// CONSULTAR PRODUCTOS PARA UN PEDIDO
-// ==========================================
 
 export async function consultarProductosPedido(
   productos: Array<{
@@ -134,10 +118,6 @@ export async function consultarProductosPedido(
   return resultado;
 }
 
-// ==========================================
-// CREAR SOLICITUD EN MYSQL
-// ==========================================
-
 export async function crearSolicitudEnBD(
   idUsuario: number,
   productos: ProductoCalculado[],
@@ -162,15 +142,8 @@ export async function crearSolicitudEnBD(
   const conexion = await pool.getConnection();
 
   try {
-    // ======================================
-    // INICIAR TRANSACCIÓN
-    // ======================================
 
     await conexion.beginTransaction();
-
-    // ======================================
-    // CALCULAR TOTAL
-    // ======================================
 
     const totalCentavos = productos.reduce((acumulado, producto) => {
       const precioCentavos = Math.round(producto.precio_unitario * 100);
@@ -180,17 +153,9 @@ export async function crearSolicitudEnBD(
 
     const total = totalCentavos / 100;
 
-    // ======================================
-    // CALCULAR FECHA ESTIMADA DE RECOGIDA
-    // ======================================
-
     const fechaRecogida = formatearFechaMySQL(
       new Date(Date.now() + minutosLlegada * 60_000),
     );
-
-    // ======================================
-    // INSERTAR SOLICITUD
-    // ======================================
 
     const [resultado] = await conexion.execute<ResultSetHeader>(
       `
@@ -209,10 +174,6 @@ export async function crearSolicitudEnBD(
     // Obtener ID generado por MySQL
     const idSolicitud = resultado.insertId;
 
-    // ======================================
-    // GENERAR FOLIO
-    // ======================================
-
     const folio = `FRZ-${String(idSolicitud).padStart(6, "0")}`;
 
     await conexion.execute(
@@ -223,10 +184,6 @@ export async function crearSolicitudEnBD(
       `,
       [folio, idSolicitud],
     );
-
-    // ======================================
-    // GUARDAR DETALLES DE LA SOLICITUD
-    // ======================================
 
     for (const producto of productos) {
       await conexion.execute(
@@ -248,34 +205,20 @@ export async function crearSolicitudEnBD(
       );
     }
 
-    // ======================================
-    // CONFIRMAR TRANSACCIÓN
-    // ======================================
-
     await conexion.commit();
 
     // Devolver el ID de la solicitud creada
     return idSolicitud;
   } catch (error) {
-    // ======================================
-    // REVERTIR CAMBIOS SI OCURRE UN ERROR
-    // ======================================
 
     await conexion.rollback();
 
     throw error;
   } finally {
-    // ======================================
-    // LIBERAR CONEXIÓN
-    // ======================================
 
     conexion.release();
   }
 }
-
-// ==========================================
-// CONSULTAR PEDIDOS DE UN CLIENTE
-// ==========================================
 
 export async function listarSolicitudesCliente(
   idUsuario: number,
@@ -305,10 +248,6 @@ export async function listarSolicitudesCliente(
   return filas;
 }
 
-// ==========================================
-// CONSULTAR DETALLES DE UN PEDIDO
-// ==========================================
-
 export async function obtenerDetallesSolicitud(
   idSolicitud: number,
 ): Promise<DetalleSolicitudPublico[]> {
@@ -334,10 +273,6 @@ export async function obtenerDetallesSolicitud(
   return filas;
 }
 
-// ==========================================
-// LISTAR PEDIDOS CON SUS PRODUCTOS
-// ==========================================
-
 export async function listarSolicitudesConDetalles(
   idUsuario: number,
 ): Promise<SolicitudConDetalles[]> {
@@ -358,10 +293,6 @@ export async function listarSolicitudesConDetalles(
 
   return resultado;
 }
-
-// ==========================================
-// CONSULTAR UN PEDIDO INDIVIDUAL DEL CLIENTE
-// ==========================================
 
 export async function buscarSolicitudPorIdYUsuario(
   idSolicitud: number,
@@ -409,11 +340,6 @@ export async function buscarSolicitudPorIdYUsuario(
   };
 }
 
-// ==========================================
-// CONSULTAR TODAS LAS SOLICITUDES
-// ADMINISTRADOR Y EMPLEADO
-// ==========================================
-
 export async function listarTodasLasSolicitudes(): Promise<
   SolicitudAdministrativa[]
 > {
@@ -458,10 +384,6 @@ export async function listarTodasLasSolicitudes(): Promise<
 
   return resultado;
 }
-
-// ==========================================
-// ACEPTAR SOLICITUD Y DESCONTAR INVENTARIO
-// ==========================================
 
 export async function aceptarSolicitudEnBD(
   idSolicitud: number,
@@ -597,10 +519,6 @@ export async function aceptarSolicitudEnBD(
   }
 }
 
-// ==========================================
-// RECHAZAR SOLICITUD PENDIENTE
-// ==========================================
-
 export async function rechazarSolicitudEnBD(
   idSolicitud: number,
   motivoRechazo: string,
@@ -661,10 +579,6 @@ export async function rechazarSolicitudEnBD(
     conexion.release();
   }
 }
-
-// ==========================================
-// ACTUALIZAR ESTADO DE PREPARACIÓN
-// ==========================================
 
 export async function actualizarEstadoPreparacionEnBD(
   idSolicitud: number,
@@ -741,10 +655,6 @@ export async function actualizarEstadoPreparacionEnBD(
   }
 }
 
-// ==========================================
-// SOLICITAR CANCELACIÓN DE UN PEDIDO
-// ==========================================
-
 export async function solicitarCancelacionEnBD(
   idSolicitud: number,
   idUsuario: number,
@@ -754,10 +664,6 @@ export async function solicitarCancelacionEnBD(
 
   try {
     await conexion.beginTransaction();
-
-    // ======================================
-    // BUSCAR Y BLOQUEAR EL PEDIDO
-    // ======================================
 
     const [filas] = await conexion.execute<RowDataPacket[]>(
       `
@@ -781,19 +687,11 @@ export async function solicitarCancelacionEnBD(
       throw new Error("La solicitud no existe");
     }
 
-    // ======================================
-    // VALIDAR ESTADO DEL PEDIDO
-    // ======================================
-
     if (solicitud.estado !== "PENDIENTE" && solicitud.estado !== "ACEPTADA") {
       throw new Error(
         "Solo puedes solicitar la cancelación de pedidos pendientes o aceptados",
       );
     }
-
-    // ======================================
-    // VALIDAR CANCELACIÓN EXISTENTE
-    // ======================================
 
     if (solicitud.estado_cancelacion === "SOLICITADA") {
       throw new Error("Este pedido ya tiene una cancelación pendiente");
@@ -802,10 +700,6 @@ export async function solicitarCancelacionEnBD(
     if (solicitud.estado_cancelacion === "APROBADA") {
       throw new Error("Este pedido ya fue cancelado");
     }
-
-    // ======================================
-    // REGISTRAR SOLICITUD DE CANCELACIÓN
-    // ======================================
 
     await conexion.execute(
       `
@@ -828,11 +722,6 @@ export async function solicitarCancelacionEnBD(
   }
 }
 
-// ==========================================
-// APROBAR CANCELACIÓN DE UNA SOLICITUD
-// ADMINISTRADOR / EMPLEADO
-// ==========================================
-
 export async function aprobarCancelacionEnBD(
   idSolicitud: number,
   idUsuarioPersonal: number,
@@ -841,10 +730,6 @@ export async function aprobarCancelacionEnBD(
 
   try {
     await conexion.beginTransaction();
-
-    // ======================================
-    // BLOQUEAR Y CONSULTAR LA SOLICITUD
-    // ======================================
 
     const [filas] = await conexion.execute<RowDataPacket[]>(
       `
@@ -865,10 +750,6 @@ export async function aprobarCancelacionEnBD(
       throw new Error("La solicitud no existe");
     }
 
-    // ======================================
-    // VALIDAR CANCELACIÓN
-    // ======================================
-
     if (solicitud.estado_cancelacion !== "SOLICITADA") {
       throw new Error("La solicitud no tiene una cancelación pendiente");
     }
@@ -876,10 +757,6 @@ export async function aprobarCancelacionEnBD(
     if (solicitud.estado !== "PENDIENTE" && solicitud.estado !== "ACEPTADA") {
       throw new Error("El pedido no se encuentra en un estado cancelable");
     }
-
-    // ======================================
-    // RESTAURAR INVENTARIO SI FUE ACEPTADA
-    // ======================================
 
     if (solicitud.estado === "ACEPTADA") {
       const [detalles] = await conexion.execute<RowDataPacket[]>(
@@ -951,10 +828,6 @@ export async function aprobarCancelacionEnBD(
       }
     }
 
-    // ======================================
-    // FINALIZAR CANCELACIÓN
-    // ======================================
-
     await conexion.execute(
       `
          UPDATE solicitudes
@@ -975,11 +848,6 @@ export async function aprobarCancelacionEnBD(
   }
 }
 
-// ==========================================
-// RECHAZAR CANCELACIÓN DE UN PEDIDO
-// ADMINISTRADOR / EMPLEADO
-// ==========================================
-
 export async function rechazarCancelacionEnBD(
   idSolicitud: number,
 ): Promise<void> {
@@ -987,10 +855,6 @@ export async function rechazarCancelacionEnBD(
 
   try {
     await conexion.beginTransaction();
-
-    // ======================================
-    // CONSULTAR Y BLOQUEAR EL PEDIDO
-    // ======================================
 
     const [filas] = await conexion.execute<RowDataPacket[]>(
       `
@@ -1011,25 +875,13 @@ export async function rechazarCancelacionEnBD(
       throw new Error("La solicitud no existe");
     }
 
-    // ======================================
-    // VALIDAR CANCELACIÓN PENDIENTE
-    // ======================================
-
     if (solicitud.estado_cancelacion !== "SOLICITADA") {
       throw new Error("La solicitud no tiene una cancelación pendiente");
     }
 
-    // ======================================
-    // VALIDAR ESTADO DEL PEDIDO
-    // ======================================
-
     if (solicitud.estado !== "PENDIENTE" && solicitud.estado !== "ACEPTADA") {
       throw new Error("El pedido no se encuentra en un estado cancelable");
     }
-
-    // ======================================
-    // RECHAZAR LA CANCELACIÓN
-    // ======================================
 
     await conexion.execute(
       `
@@ -1048,11 +900,6 @@ export async function rechazarCancelacionEnBD(
     conexion.release();
   }
 }
-
-
-// ==========================================
-// TIPOS INTERNOS PARA COBRO DE SOLICITUDES
-// ==========================================
 
 export interface SolicitudParaCobro extends RowDataPacket {
   id_solicitud: number;
@@ -1076,10 +923,6 @@ interface VentaSolicitudRow extends RowDataPacket {
   id_venta: number;
 }
 
-// ==========================================
-// CONSULTAR Y BLOQUEAR SOLICITUD PARA COBRO
-// ==========================================
-
 export async function consultarSolicitudParaCobro(
   idSolicitud: number,
   conexion: PoolConnection,
@@ -1102,10 +945,6 @@ export async function consultarSolicitudParaCobro(
 
   return filas[0] ?? null;
 }
-
-// ==========================================
-// CONSULTAR DETALLES CON PRECIOS ORIGINALES
-// ==========================================
 
 export async function consultarDetallesSolicitudParaCobro(
   idSolicitud: number,
@@ -1131,10 +970,6 @@ export async function consultarDetallesSolicitudParaCobro(
   return filas;
 }
 
-// ==========================================
-// COMPROBAR SI LA SOLICITUD YA FUE COBRADA
-// ==========================================
-
 export async function consultarVentaPorSolicitud(
   idSolicitud: number,
   conexion: PoolConnection,
@@ -1151,10 +986,6 @@ export async function consultarVentaPorSolicitud(
 
   return filas[0]?.id_venta ?? null;
 }
-
-// ==========================================
-// MARCAR SOLICITUD ENTREGADA DESPUES DEL COBRO
-// ==========================================
 
 export async function marcarSolicitudEntregada(
   idSolicitud: number,

@@ -18,10 +18,6 @@ import {
   ErrorInventario,
 } from "../services/inventario.service.js";
 
-// ==========================================
-// OBTENER TODOS LOS PRODUCTOS
-// ==========================================
-
 export async function obtenerProductos(
   _req: Request,
   res: Response,
@@ -38,10 +34,6 @@ export async function obtenerProductos(
     });
   }
 }
-
-// ==========================================
-// OBTENER PRODUCTO POR ID
-// ==========================================
 
 export async function obtenerProductoPorId(
   req: Request,
@@ -84,10 +76,6 @@ export async function obtenerProductoPorId(
     });
   }
 }
-
-// ==========================================
-// REGISTRAR NUEVO PRODUCTO
-// ==========================================
 
 export async function registrarProducto(
   req: RequestAutenticada,
@@ -139,18 +127,11 @@ export async function registrarProducto(
   }
 }
 
-// ==========================================
-// EDITAR PRODUCTO EXISTENTE
-// ==========================================
-
 export async function editarProducto(
   req: RequestAutenticada,
   res: Response,
 ): Promise<void> {
   try {
-    // ======================================
-    // VERIFICAR USUARIO AUTENTICADO
-    // ======================================
 
     if (
       typeof req.idUsuario !== "number" ||
@@ -162,10 +143,6 @@ export async function editarProducto(
       });
       return;
     }
-
-    // ======================================
-    // VALIDAR ID DEL PRODUCTO
-    // ======================================
 
     const parametroId = req.params.id;
 
@@ -185,10 +162,6 @@ export async function editarProducto(
       return;
     }
 
-    // ======================================
-    // VALIDAR DATOS DE ACTUALIZACIÓN
-    // ======================================
-
     const validacion = validarActualizacionProducto(req.body);
 
     if (!validacion.valido) {
@@ -199,24 +172,13 @@ export async function editarProducto(
       return;
     }
 
-    // ======================================
-    // ACTUALIZAR PRODUCTO
-    // ======================================
-
     const resultado = await editarProductoInventario(
       idProducto,
       validacion.datos,
     );
 
-    // ======================================
-    // RESPONDER AL CLIENTE
-    // ======================================
-
     res.status(200).json(resultado);
   } catch (error) {
-    // ======================================
-    // ERRORES CONTROLADOS
-    // ======================================
 
     if (error instanceof ErrorInventario) {
       res.status(error.codigoHTTP).json({
@@ -224,10 +186,6 @@ export async function editarProducto(
       });
       return;
     }
-
-    // ======================================
-    // ERRORES INESPERADOS
-    // ======================================
 
     console.error("Error al editar producto:", error);
 

@@ -1,20 +1,8 @@
-// ==========================================
-// TIPOS DEL MODULO DE CAJA
-// ==========================================
-
-// ==========================================
-// ESTADOS Y MOVIMIENTOS
-// ==========================================
-
 export type EstadoCaja = "ABIERTA" | "CERRADA";
 
 export type TipoMovimientoCaja = "ENTRADA" | "SALIDA";
 
 export type ConceptoMovimientoCaja = "VENTA" | "OTRO";
-
-// ==========================================
-// CAJA
-// ==========================================
 
 export interface Caja {
   id_caja: number;
@@ -36,26 +24,14 @@ export interface Caja {
   observaciones: string | null;
 }
 
-// ==========================================
-// ABRIR CAJA
-// ==========================================
-
 export interface AbrirCaja {
   fondo_inicial: number;
 }
-
-// ==========================================
-// CERRAR CAJA
-// ==========================================
 
 export interface CerrarCaja {
   monto_real: number;
   observaciones?: string | null;
 }
-
-// ==========================================
-// MOVIMIENTOS DE CAJA
-// ==========================================
 
 export interface MovimientoCaja {
   id_movimiento_caja: number;
@@ -73,10 +49,6 @@ export interface MovimientoCaja {
   fecha_movimiento: string;
 }
 
-// ==========================================
-// RESUMEN DE CAJA
-// ==========================================
-
 export interface ResumenCaja {
   caja: Caja;
 
@@ -88,19 +60,11 @@ export interface ResumenCaja {
   movimientos: MovimientoCaja[];
 }
 
-// ==========================================
-// RESULTADO DEL CIERRE
-// ==========================================
-
 export interface ResultadoCierreCaja {
   mensaje: string;
 
   caja: Caja;
 }
-
-// ==========================================
-// HISTORIAL DE CAJAS
-// ==========================================
 
 export interface HistorialCaja {
   cajas: Caja[];

@@ -11,17 +11,9 @@ import {
   obtenerResumenCajaPorId,
 } from "../services/caja.service.js";
 
-// ==========================================
-// VALIDAR CUERPO DE LA PETICION
-// ==========================================
-
 function esObjeto(valor: unknown): valor is Record<string, unknown> {
   return typeof valor === "object" && valor !== null && !Array.isArray(valor);
 }
-
-// ==========================================
-// VALIDAR ID DE CAJA
-// ==========================================
 
 function obtenerIdCaja(valor: unknown): number | null {
   if (typeof valor !== "string" || !/^\d+$/.test(valor)) {
@@ -37,10 +29,6 @@ function obtenerIdCaja(valor: unknown): number | null {
   return idCaja;
 }
 
-// ==========================================
-// OBTENER USUARIO AUTENTICADO
-// ==========================================
-
 function obtenerIdUsuario(req: RequestAutenticada): number | null {
   const idUsuario = req.idUsuario;
 
@@ -54,10 +42,6 @@ function obtenerIdUsuario(req: RequestAutenticada): number | null {
 
   return idUsuario;
 }
-
-// ==========================================
-// MANEJAR ERRORES DE CAJA
-// ==========================================
 
 function manejarErrorCaja(
   error: unknown,
@@ -79,11 +63,6 @@ function manejarErrorCaja(
   });
 }
 
-// ==========================================
-// CONSULTAR CAJA ACTUAL
-// GET /api/caja/actual
-// ==========================================
-
 export async function obtenerCajaActual(
   _req: RequestAutenticada,
   res: Response,
@@ -96,11 +75,6 @@ export async function obtenerCajaActual(
     manejarErrorCaja(error, res, "consultar la caja actual");
   }
 }
-
-// ==========================================
-// ABRIR CAJA
-// POST /api/caja/abrir
-// ==========================================
 
 export async function registrarAperturaCaja(
   req: RequestAutenticada,
@@ -139,11 +113,6 @@ export async function registrarAperturaCaja(
     manejarErrorCaja(error, res, "registrar la apertura de caja");
   }
 }
-
-// ==========================================
-// CERRAR CAJA
-// POST /api/caja/:id/cerrar
-// ==========================================
 
 export async function registrarCierreCaja(
   req: RequestAutenticada,
@@ -206,11 +175,6 @@ export async function registrarCierreCaja(
   }
 }
 
-// ==========================================
-// CONSULTAR RESUMEN POR ID
-// GET /api/caja/:id/resumen
-// ==========================================
-
 export async function obtenerResumenCaja(
   req: RequestAutenticada,
   res: Response,
@@ -233,11 +197,6 @@ export async function obtenerResumenCaja(
     manejarErrorCaja(error, res, "consultar el resumen de caja");
   }
 }
-
-// ==========================================
-// CONSULTAR HISTORIAL
-// GET /api/caja/historial
-// ==========================================
 
 export async function obtenerHistorialCaja(
   _req: RequestAutenticada,

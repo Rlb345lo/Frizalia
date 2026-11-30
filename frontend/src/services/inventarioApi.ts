@@ -12,18 +12,10 @@ import type {
 
 const API_URL = "http://localhost:3000/api";
 
-// ==========================================
-// TIPOS DE RESPUESTA
-// ==========================================
-
 interface RespuestaError {
   mensaje?: string;
   errores?: string[];
 }
-
-// ==========================================
-// PROCESAR RESPUESTA DEL SERVIDOR
-// ==========================================
 
 async function procesarRespuesta<T>(respuesta: Response): Promise<T> {
   const datos: unknown = await respuesta.json();
@@ -42,20 +34,12 @@ async function procesarRespuesta<T>(respuesta: Response): Promise<T> {
   return datos as T;
 }
 
-// ==========================================
-// OBTENER HEADERS
-// ==========================================
-
 function obtenerHeaders(token?: string): HeadersInit {
   return {
     "Content-Type": "application/json",
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 }
-
-// ==========================================
-// PRODUCTOS
-// ==========================================
 
 export async function obtenerProductos(): Promise<ProductoInventario[]> {
   const respuesta = await fetch(`${API_URL}/productos`);
@@ -98,19 +82,11 @@ export async function editarProducto(
   return procesarRespuesta<ProductoInventario>(respuesta);
 }
 
-// ==========================================
-// CATEGORÍAS
-// ==========================================
-
 export async function obtenerCategorias(): Promise<CategoriaInventario[]> {
   const respuesta = await fetch(`${API_URL}/categorias`);
 
   return procesarRespuesta<CategoriaInventario[]>(respuesta);
 }
-
-// ==========================================
-// MOVIMIENTOS DE INVENTARIO
-// ==========================================
 
 export async function obtenerMovimientosInventario(
   token: string,
@@ -148,10 +124,6 @@ export async function registrarMovimientoInventario(
 
   return procesarRespuesta<ResultadoMovimientoInventario>(respuesta);
 }
-
-// ==========================================
-// NUEVO: REABASTECIMIENTO MÚLTIPLE
-// ==========================================
 
 export async function registrarReabastecimientoMultiple(
   datos: NuevoReabastecimientoMultiple,

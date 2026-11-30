@@ -1,4 +1,3 @@
-
 import type { Request, Response } from "express";
 
 import {
@@ -12,10 +11,6 @@ import {
 import type {
   RespuestaReporte,
 } from "../types/reportes.js";
-
-// ==========================================
-// MANEJO DE ERRORES
-// ==========================================
 
 function manejarErrorReporte(
   error: unknown,
@@ -36,10 +31,6 @@ function manejarErrorReporte(
   });
 }
 
-// ==========================================
-// RESPUESTA GENERAL
-// ==========================================
-
 function responderReporte<T>(
   res: Response,
   mensaje: string,
@@ -52,10 +43,6 @@ function responderReporte<T>(
 
   res.status(200).json(respuesta);
 }
-
-// ==========================================
-// REPORTE DE VENTAS
-// ==========================================
 
 export async function reporteVentasController(
   req: Request,
@@ -79,10 +66,6 @@ export async function reporteVentasController(
   }
 }
 
-// ==========================================
-// REPORTE DE INVENTARIO
-// ==========================================
-
 export async function reporteInventarioController(
   req: Request,
   res: Response,
@@ -105,10 +88,6 @@ export async function reporteInventarioController(
   }
 }
 
-// ==========================================
-// REPORTE DE CAJA
-// ==========================================
-
 export async function reporteCajaController(
   req: Request,
   res: Response,
@@ -130,10 +109,6 @@ export async function reporteCajaController(
     manejarErrorReporte(error, res);
   }
 }
-
-// ==========================================
-// REPORTE DE SOLICITUDES
-// ==========================================
 
 export async function reporteSolicitudesController(
   req: Request,

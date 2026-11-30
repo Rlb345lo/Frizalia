@@ -1,4 +1,3 @@
-
 import type {
   HistorialVentas,
   NuevaVenta,
@@ -8,18 +7,10 @@ import type {
 
 const API_URL = "http://localhost:3000/api";
 
-// ==========================================
-// TIPOS DE RESPUESTA
-// ==========================================
-
 interface RespuestaError {
   mensaje?: string;
   errores?: string[];
 }
-
-// ==========================================
-// PROCESAR RESPUESTA DEL SERVIDOR
-// ==========================================
 
 async function procesarRespuesta<T>(
   respuesta: Response,
@@ -40,20 +31,12 @@ async function procesarRespuesta<T>(
   return datos as T;
 }
 
-// ==========================================
-// OBTENER HEADERS
-// ==========================================
-
 function obtenerHeaders(token: string): HeadersInit {
   return {
     "Content-Type": "application/json",
     Authorization: `Bearer ${token}`,
   };
 }
-
-// ==========================================
-// REGISTRAR VENTA
-// ==========================================
 
 export async function registrarVenta(
   datos: NuevaVenta,
@@ -73,10 +56,6 @@ export async function registrarVenta(
   );
 }
 
-// ==========================================
-// OBTENER HISTORIAL DE VENTAS
-// ==========================================
-
 export async function obtenerHistorialVentas(
   token: string,
 ): Promise<HistorialVentas> {
@@ -89,10 +68,6 @@ export async function obtenerHistorialVentas(
     respuesta,
   );
 }
-
-// ==========================================
-// OBTENER VENTA POR ID
-// ==========================================
 
 export async function obtenerVentaPorId(
   idVenta: number,

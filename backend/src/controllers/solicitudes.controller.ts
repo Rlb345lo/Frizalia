@@ -17,10 +17,6 @@ import {
 
 import type { RequestAutenticada } from "../middlewares/auth.middleware.js";
 
-// ==========================================
-// CONTROLADOR: CREAR SOLICITUD
-// ==========================================
-
 export async function crearSolicitudController(
   req: Request,
   res: Response,
@@ -56,10 +52,6 @@ export async function crearSolicitudController(
   }
 }
 
-// ==========================================
-// CONTROLADOR: CONSULTAR MIS PEDIDOS
-// ==========================================
-
 export async function obtenerMisSolicitudesController(
   req: Request,
   res: Response,
@@ -94,10 +86,6 @@ export async function obtenerMisSolicitudesController(
     });
   }
 }
-
-// ==========================================
-// CONTROLADOR: CONSULTAR PEDIDO INDIVIDUAL
-// ==========================================
 
 export async function obtenerSolicitudPorIdController(
   req: Request,
@@ -149,11 +137,6 @@ export async function obtenerSolicitudPorIdController(
   }
 }
 
-// ==========================================
-// CONTROLADOR: CONSULTAR TODAS LAS SOLICITUDES
-// ADMINISTRADOR Y EMPLEADO
-// ==========================================
-
 export async function obtenerTodasLasSolicitudesController(
   _req: Request,
   res: Response,
@@ -178,11 +161,6 @@ export async function obtenerTodasLasSolicitudesController(
     });
   }
 }
-
-// ==========================================
-// CONTROLADOR: ACEPTAR SOLICITUD
-// ADMINISTRADOR Y EMPLEADO
-// ==========================================
 
 export async function aceptarSolicitudController(
   req: Request,
@@ -241,11 +219,6 @@ export async function aceptarSolicitudController(
     });
   }
 }
-
-// ==========================================
-// CONTROLADOR: RECHAZAR SOLICITUD
-// ADMINISTRADOR Y EMPLEADO
-// ==========================================
 
 export async function rechazarSolicitudController(
   req: Request,
@@ -307,11 +280,6 @@ export async function rechazarSolicitudController(
     });
   }
 }
-
-// ==========================================
-// CONTROLADOR: ACTUALIZAR ESTADO DE PREPARACIÓN
-// ADMINISTRADOR Y EMPLEADO
-// ==========================================
 
 export async function actualizarEstadoPreparacionController(
   req: Request,
@@ -377,21 +345,12 @@ export async function actualizarEstadoPreparacionController(
   }
 }
 
-// ==========================================
-// CONTROLADOR: SOLICITAR CANCELACIÓN
-// CLIENTE
-// ==========================================
-
 export async function solicitarCancelacionController(
   req: Request,
   res: Response,
 ): Promise<void> {
   try {
     const solicitud = req as RequestAutenticada;
-
-    // ======================================
-    // OBTENER USUARIO AUTENTICADO
-    // ======================================
 
     const idUsuario = solicitud.idUsuario;
 
@@ -401,10 +360,6 @@ export async function solicitarCancelacionController(
       });
       return;
     }
-
-    // ======================================
-    // VALIDAR IDENTIFICADOR DEL PEDIDO
-    // ======================================
 
     const parametroId = req.params.id;
 
@@ -424,15 +379,7 @@ export async function solicitarCancelacionController(
       return;
     }
 
-    // ======================================
-    // OBTENER MOTIVO DE CANCELACIÓN
-    // ======================================
-
     const motivoCancelacion = req.body?.motivo_cancelacion;
-
-    // ======================================
-    // SOLICITAR CANCELACIÓN
-    // ======================================
 
     const resultado = await solicitarCancelacion(
       idUsuario,
@@ -457,21 +404,12 @@ export async function solicitarCancelacionController(
   }
 }
 
-// ==========================================
-// CONTROLADOR: APROBAR CANCELACIÓN
-// ADMINISTRADOR / EMPLEADO
-// ==========================================
-
 export async function aprobarCancelacionController(
   req: Request,
   res: Response,
 ): Promise<void> {
   try {
     const solicitud = req as RequestAutenticada;
-
-    // ======================================
-    // OBTENER PERSONAL AUTENTICADO
-    // ======================================
 
     const idUsuarioPersonal = solicitud.idUsuario;
 
@@ -481,10 +419,6 @@ export async function aprobarCancelacionController(
       });
       return;
     }
-
-    // ======================================
-    // VALIDAR IDENTIFICADOR DEL PEDIDO
-    // ======================================
 
     const parametroId = req.params.id;
 
@@ -503,10 +437,6 @@ export async function aprobarCancelacionController(
       });
       return;
     }
-
-    // ======================================
-    // APROBAR CANCELACIÓN
-    // ======================================
 
     const resultado = await aprobarCancelacion(idSolicitud, idUsuarioPersonal);
 
@@ -527,21 +457,12 @@ export async function aprobarCancelacionController(
   }
 }
 
-// ==========================================
-// CONTROLADOR: RECHAZAR CANCELACIÓN
-// ADMINISTRADOR / EMPLEADO
-// ==========================================
-
 export async function rechazarCancelacionController(
   req: Request,
   res: Response,
 ): Promise<void> {
   try {
     const solicitud = req as RequestAutenticada;
-
-    // ======================================
-    // OBTENER PERSONAL AUTENTICADO
-    // ======================================
 
     const idUsuarioPersonal = solicitud.idUsuario;
 
@@ -551,10 +472,6 @@ export async function rechazarCancelacionController(
       });
       return;
     }
-
-    // ======================================
-    // VALIDAR IDENTIFICADOR DEL PEDIDO
-    // ======================================
 
     const parametroId = req.params.id;
 
@@ -574,10 +491,6 @@ export async function rechazarCancelacionController(
       return;
     }
 
-    // ======================================
-    // RECHAZAR CANCELACIÓN
-    // ======================================
-
     const resultado = await rechazarCancelacion(idSolicitud, idUsuarioPersonal);
 
     res.status(200).json(resultado);
@@ -596,11 +509,6 @@ export async function rechazarCancelacionController(
     });
   }
 }
-
-// ==========================================
-// CONTROLADOR: COBRAR Y ENTREGAR SOLICITUD
-// ADMINISTRADOR Y EMPLEADO
-// ==========================================
 
 export async function cobrarSolicitudController(
   req: Request,

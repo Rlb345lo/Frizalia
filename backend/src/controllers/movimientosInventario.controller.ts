@@ -19,10 +19,6 @@ import {
 
 import type { NuevoReabastecimientoMultiple } from "../services/inventario.service.js";
 
-// ==========================================
-// OBTENER HISTORIAL GENERAL
-// ==========================================
-
 export async function obtenerMovimientosInventario(
   _req: Request,
   res: Response,
@@ -39,10 +35,6 @@ export async function obtenerMovimientosInventario(
     });
   }
 }
-
-// ==========================================
-// OBTENER HISTORIAL POR PRODUCTO
-// ==========================================
 
 export async function obtenerMovimientosPorProducto(
   req: Request,
@@ -88,18 +80,11 @@ export async function obtenerMovimientosPorProducto(
   }
 }
 
-// ==========================================
-// REGISTRAR MOVIMIENTO DE INVENTARIO
-// ==========================================
-
 export async function registrarMovimiento(
   req: RequestAutenticada,
   res: Response,
 ): Promise<void> {
   try {
-    // ======================================
-    // VERIFICAR USUARIO AUTENTICADO
-    // ======================================
 
     const idUsuario = req.idUsuario;
 
@@ -113,10 +98,6 @@ export async function registrarMovimiento(
       });
       return;
     }
-
-    // ======================================
-    // VALIDAR DATOS DEL MOVIMIENTO
-    // ======================================
 
     const validacion = validarNuevoMovimientoInventario(req.body);
 
@@ -128,10 +109,6 @@ export async function registrarMovimiento(
       return;
     }
 
-    // ======================================
-    // REGISTRAR MOVIMIENTO
-    // ======================================
-
     const resultado = await registrarMovimientoInventario(
       validacion.datos,
       idUsuario,
@@ -139,9 +116,6 @@ export async function registrarMovimiento(
 
     res.status(201).json(resultado);
   } catch (error) {
-    // ======================================
-    // ERRORES CONTROLADOS
-    // ======================================
 
     if (error instanceof ErrorInventario) {
       res.status(error.codigoHTTP).json({
@@ -149,10 +123,6 @@ export async function registrarMovimiento(
       });
       return;
     }
-
-    // ======================================
-    // ERRORES INESPERADOS
-    // ======================================
 
     console.error("Error al registrar movimiento:", error);
 
@@ -162,18 +132,11 @@ export async function registrarMovimiento(
   }
 }
 
-// ==========================================
-// NUEVO: REGISTRAR REABASTECIMIENTO MÚLTIPLE
-// ==========================================
-
 export async function registrarReabastecimientoMultiple(
   req: RequestAutenticada,
   res: Response,
 ): Promise<void> {
   try {
-    // ======================================
-    // 1. VERIFICAR USUARIO AUTENTICADO
-    // ======================================
 
     const idUsuario = req.idUsuario;
 
@@ -187,10 +150,6 @@ export async function registrarReabastecimientoMultiple(
       });
       return;
     }
-
-    // ======================================
-    // 2. COMPROBAR ESTRUCTURA DE LA SOLICITUD
-    // ======================================
 
     const cuerpo: unknown = req.body;
 
@@ -209,24 +168,13 @@ export async function registrarReabastecimientoMultiple(
     // detalladas de productos, cantidades y motivo.
     const datos = cuerpo as NuevoReabastecimientoMultiple;
 
-    // ======================================
-    // 3. REGISTRAR REABASTECIMIENTO
-    // ======================================
-
     const resultado = await registrarReabastecimientoMultipleServicio(
       datos,
       idUsuario,
     );
 
-    // ======================================
-    // 4. RESPONDER CON EL RESULTADO
-    // ======================================
-
     res.status(201).json(resultado);
   } catch (error) {
-    // ======================================
-    // 5. ERRORES CONTROLADOS
-    // ======================================
 
     if (error instanceof ErrorInventario) {
       res.status(error.codigoHTTP).json({
@@ -234,10 +182,6 @@ export async function registrarReabastecimientoMultiple(
       });
       return;
     }
-
-    // ======================================
-    // 6. ERRORES INESPERADOS
-    // ======================================
 
     console.error("Error al registrar reabastecimiento múltiple:", error);
 

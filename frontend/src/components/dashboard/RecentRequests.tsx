@@ -1,9 +1,5 @@
 import { ClipboardList, ClipboardCheck } from "lucide-react";
 
-// ==========================================
-// TIPOS
-// ==========================================
-
 export type EstadoSolicitud =
   | "PENDIENTE"
   | "ACEPTADA"
@@ -23,10 +19,6 @@ export interface SolicitudReciente {
 interface RecentRequestsProps {
   solicitudes: SolicitudReciente[];
 }
-
-// ==========================================
-// ESTILOS DE LOS ESTADOS
-// ==========================================
 
 const estilosEstado: Record<
   EstadoSolicitud,
@@ -71,10 +63,6 @@ const estilosEstado: Record<
   },
 };
 
-// ==========================================
-// FORMATO DE FECHA
-// ==========================================
-
 const formatoFecha = new Intl.DateTimeFormat("es-MX", {
   day: "numeric",
   month: "short",
@@ -95,16 +83,9 @@ function formatearFecha(fecha: string): string {
   return formatoFecha.format(fechaValida);
 }
 
-// ==========================================
-// COMPONENTE RECENT REQUESTS
-// ==========================================
-
 export default function RecentRequests({ solicitudes }: RecentRequestsProps) {
   return (
     <section className="rounded-3xl border border-frizalia-soft-pink bg-white p-5 shadow-sm sm:p-6">
-      {/* ======================================
-          ENCABEZADO
-      ====================================== */}
 
       <div className="flex items-center gap-3">
         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-frizalia-soft-pink">
@@ -121,10 +102,6 @@ export default function RecentRequests({ solicitudes }: RecentRequestsProps) {
           </p>
         </div>
       </div>
-
-      {/* ======================================
-          LISTA DE SOLICITUDES
-      ====================================== */}
 
       {solicitudes.length > 0 ? (
         <div className="mt-6 divide-y divide-frizalia-soft-pink">

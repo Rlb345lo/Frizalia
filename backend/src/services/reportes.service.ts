@@ -1,4 +1,3 @@
-
 import {
   consultarReporteVentas,
   consultarReporteInventario,
@@ -14,19 +13,11 @@ import type {
   ReporteSolicitudes,
 } from "../types/reportes.js";
 
-// ==========================================
-// CONSTANTES
-// ==========================================
-
 const FORMATO_FECHA = /^\d{4}-\d{2}-\d{2}$/;
 
 const MAXIMO_DIAS_REPORTE = 366;
 
 const MILISEGUNDOS_POR_DIA = 86_400_000;
-
-// ==========================================
-// ERROR PERSONALIZADO
-// ==========================================
 
 export class ErrorReporte extends Error {
   public readonly estado: number;
@@ -38,10 +29,6 @@ export class ErrorReporte extends Error {
     this.estado = estado;
   }
 }
-
-// ==========================================
-// VALIDAR FECHA
-// ==========================================
 
 function validarFecha(
   valor: unknown,
@@ -82,10 +69,6 @@ function validarFecha(
 
   return valor;
 }
-
-// ==========================================
-// VALIDAR PERIODO
-// ==========================================
 
 export function validarPeriodoReporte(
   fechaInicio: unknown,
@@ -134,10 +117,6 @@ export function validarPeriodoReporte(
   };
 }
 
-// ==========================================
-// REPORTE DE VENTAS
-// ==========================================
-
 export async function obtenerReporteVentas(
   fechaInicio: unknown,
   fechaFin: unknown,
@@ -149,10 +128,6 @@ export async function obtenerReporteVentas(
 
   return consultarReporteVentas(periodo);
 }
-
-// ==========================================
-// REPORTE DE INVENTARIO
-// ==========================================
 
 export async function obtenerReporteInventario(
   fechaInicio: unknown,
@@ -166,10 +141,6 @@ export async function obtenerReporteInventario(
   return consultarReporteInventario(periodo);
 }
 
-// ==========================================
-// REPORTE DE CAJA
-// ==========================================
-
 export async function obtenerReporteCaja(
   fechaInicio: unknown,
   fechaFin: unknown,
@@ -181,10 +152,6 @@ export async function obtenerReporteCaja(
 
   return consultarReporteCaja(periodo);
 }
-
-// ==========================================
-// REPORTE DE SOLICITUDES
-// ==========================================
 
 export async function obtenerReporteSolicitudes(
   fechaInicio: unknown,

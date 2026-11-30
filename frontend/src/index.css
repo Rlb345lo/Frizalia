@@ -1,11 +1,6 @@
 
 @import "tailwindcss";
 
-/* ==========================================
-   FRIZALIA - TEMA GLOBAL
-   Tailwind CSS v4
-========================================== */
-
 @theme {
   /* Colores principales */
   --color-frizalia-pink: #f7b9d5;
@@ -25,10 +20,6 @@
   --color-frizalia-warning: #d4a64c;
   --color-frizalia-danger: #d96b80;
 }
-
-/* ==========================================
-   ESTILOS GENERALES
-========================================== */
 
 :root {
   font-family: Inter, system-ui, Arial, sans-serif;

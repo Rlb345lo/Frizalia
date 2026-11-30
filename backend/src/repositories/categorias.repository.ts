@@ -2,20 +2,12 @@ import type { RowDataPacket } from "mysql2";
 
 import { pool } from "../config/database.js";
 
-// ==========================================
-// TIPOS
-// ==========================================
-
 export interface Categoria extends RowDataPacket {
   id_categoria: number;
   nombre: string;
   descripcion: string | null;
   activa: number;
 }
-
-// ==========================================
-// LISTAR TODAS LAS CATEGORÍAS
-// ==========================================
 
 export async function listarCategorias(): Promise<Categoria[]> {
   const [categorias] = await pool.query<Categoria[]>(`
@@ -31,10 +23,6 @@ export async function listarCategorias(): Promise<Categoria[]> {
   return categorias;
 }
 
-// ==========================================
-// LISTAR CATEGORÍAS ACTIVAS
-// ==========================================
-
 export async function listarCategoriasActivas(): Promise<Categoria[]> {
   const [categorias] = await pool.query<Categoria[]>(`
     SELECT
@@ -49,10 +37,6 @@ export async function listarCategoriasActivas(): Promise<Categoria[]> {
 
   return categorias;
 }
-
-// ==========================================
-// BUSCAR CATEGORÍA POR ID
-// ==========================================
 
 export async function buscarCategoriaPorId(
   idCategoria: number,
@@ -73,10 +57,6 @@ export async function buscarCategoriaPorId(
 
   return categorias[0] ?? null;
 }
-
-// ==========================================
-// VERIFICAR CATEGORÍA ACTIVA
-// ==========================================
 
 export async function categoriaEstaActiva(
   idCategoria: number,

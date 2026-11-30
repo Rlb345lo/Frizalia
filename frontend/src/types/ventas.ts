@@ -1,31 +1,15 @@
-// ==========================================
-// METODOS DE PAGO
-// ==========================================
-
 export type MetodoPagoVenta = "EFECTIVO" | "TARJETA";
-
-// ==========================================
-// PRODUCTO DEL CARRITO
-// ==========================================
 
 export interface ProductoCarritoVenta {
   id_producto: number;
   cantidad: number;
 }
 
-// ==========================================
-// NUEVA VENTA (SOLO EFECTIVO)
-// ==========================================
-
 export interface NuevaVenta {
   productos: ProductoCarritoVenta[];
   metodo_pago: "EFECTIVO";
   monto_recibido: number;
 }
-
-// ==========================================
-// VENTA REGISTRADA
-// ==========================================
 
 export interface Venta {
   id_venta: number;
@@ -40,10 +24,6 @@ export interface Venta {
   fecha_venta: string;
 }
 
-// ==========================================
-// DETALLE DE VENTA
-// ==========================================
-
 export interface DetalleVenta {
   id_detalle_venta: number;
   id_venta: number;
@@ -53,19 +33,11 @@ export interface DetalleVenta {
   subtotal: string;
 }
 
-// ==========================================
-// DETALLE CON INFORMACION DEL PRODUCTO
-// ==========================================
-
 export interface DetalleVentaProducto
   extends DetalleVenta {
   producto: string;
   presentacion: string | null;
 }
-
-// ==========================================
-// RESULTADO AL REGISTRAR UNA VENTA
-// ==========================================
 
 export interface ResultadoRegistroVenta {
   mensaje: string;
@@ -73,18 +45,10 @@ export interface ResultadoRegistroVenta {
   detalles: DetalleVentaProducto[];
 }
 
-// ==========================================
-// VENTA CON SUS DETALLES
-// ==========================================
-
 export interface VentaConDetalles {
   venta: Venta;
   detalles: DetalleVentaProducto[];
 }
-
-// ==========================================
-// HISTORIAL DE VENTAS
-// ==========================================
 
 export interface HistorialVentas {
   ventas: Venta[];

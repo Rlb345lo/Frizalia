@@ -45,19 +45,11 @@ export default function ReabastecimientoMultipleModal({
   const [resultado, setResultado] =
     useState<ResultadoReabastecimientoMultiple | null>(null);
 
-  // ==========================================
-  // CATEGORÍAS DISPONIBLES
-  // ==========================================
-
   const categorias = useMemo(() => {
     return [...new Set(productos.map((producto) => producto.categoria))].sort(
       (a, b) => a.localeCompare(b, "es"),
     );
   }, [productos]);
-
-  // ==========================================
-  // FILTRAR PRODUCTOS
-  // ==========================================
 
   const productosFiltrados = useMemo(() => {
     const texto = busqueda.trim().toLowerCase();
@@ -75,10 +67,6 @@ export default function ReabastecimientoMultipleModal({
     });
   }, [productos, busqueda, categoria]);
 
-  // ==========================================
-  // PRODUCTOS SELECCIONADOS
-  // ==========================================
-
   const productosSeleccionados = useMemo(() => {
     return productos.filter((producto) =>
       seleccionados.includes(producto.id_producto),
@@ -90,10 +78,6 @@ export default function ReabastecimientoMultipleModal({
 
     return total + (Number.isFinite(cantidad) ? cantidad : 0);
   }, 0);
-
-  // ==========================================
-  // SELECCIONAR PRODUCTO
-  // ==========================================
 
   function cambiarSeleccion(idProducto: number) {
     if (guardando || resultado) return;
@@ -121,10 +105,6 @@ export default function ReabastecimientoMultipleModal({
     }));
   }
 
-  // ==========================================
-  // SELECCIONAR PRODUCTOS VISIBLES
-  // ==========================================
-
   function seleccionarVisibles() {
     if (guardando || resultado) return;
 
@@ -151,10 +131,6 @@ export default function ReabastecimientoMultipleModal({
 
     setError("");
   }
-
-  // ==========================================
-  // VALIDAR Y REGISTRAR
-  // ==========================================
 
   async function manejarGuardar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
@@ -241,10 +217,6 @@ export default function ReabastecimientoMultipleModal({
       setGuardando(false);
     }
   }
-
-  // ==========================================
-  // INTERFAZ
-  // ==========================================
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">

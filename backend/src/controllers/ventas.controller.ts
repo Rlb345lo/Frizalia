@@ -11,17 +11,9 @@ import {
 
 import type { NuevaVenta, ProductoCarritoVenta } from "../types/ventas.js";
 
-// ==========================================
-// VALIDAR OBJETOS
-// ==========================================
-
 function esObjeto(valor: unknown): valor is Record<string, unknown> {
   return typeof valor === "object" && valor !== null && !Array.isArray(valor);
 }
-
-// ==========================================
-// OBTENER USUARIO AUTENTICADO
-// ==========================================
 
 function obtenerIdUsuario(req: RequestAutenticada): number | null {
   const idUsuario = req.idUsuario;
@@ -37,10 +29,6 @@ function obtenerIdUsuario(req: RequestAutenticada): number | null {
   return idUsuario;
 }
 
-// ==========================================
-// VALIDAR ID DE VENTA
-// ==========================================
-
 function obtenerIdVenta(valor: unknown): number | null {
   if (typeof valor !== "string" || !/^\d+$/.test(valor)) {
     return null;
@@ -54,10 +42,6 @@ function obtenerIdVenta(valor: unknown): number | null {
 
   return idVenta;
 }
-
-// ==========================================
-// VALIDAR ESTRUCTURA DE NUEVA VENTA
-// ==========================================
 
 function obtenerDatosVenta(valor: unknown): NuevaVenta | null {
   if (!esObjeto(valor) || !Array.isArray(valor.productos)) {
@@ -103,10 +87,6 @@ function obtenerDatosVenta(valor: unknown): NuevaVenta | null {
   return datos;
 }
 
-// ==========================================
-// MANEJAR ERRORES DE VENTAS
-// ==========================================
-
 function manejarErrorVenta(
   error: unknown,
   res: Response,
@@ -127,19 +107,11 @@ function manejarErrorVenta(
   });
 }
 
-// ==========================================
-// REGISTRAR VENTA
-// POST /api/ventas
-// ==========================================
-
 export async function crearVenta(
   req: RequestAutenticada,
   res: Response,
 ): Promise<void> {
   try {
-    // ======================================
-    // VERIFICAR USUARIO
-    // ======================================
 
     const idUsuario = obtenerIdUsuario(req);
 
@@ -150,10 +122,6 @@ export async function crearVenta(
 
       return;
     }
-
-    // ======================================
-    // VALIDAR CUERPO
-    // ======================================
 
     const cuerpo: unknown = req.body;
 
@@ -167,26 +135,13 @@ export async function crearVenta(
       return;
     }
 
-    // ======================================
-    // REGISTRAR VENTA
-    // ======================================
-
     const resultado = await registrarVenta(datos, idUsuario);
-
-    // ======================================
-    // RESPUESTA
-    // ======================================
 
     res.status(201).json(resultado);
   } catch (error) {
     manejarErrorVenta(error, res, "registrar la venta");
   }
 }
-
-// ==========================================
-// CONSULTAR HISTORIAL
-// GET /api/ventas
-// ==========================================
 
 export async function listarVentas(
   _req: RequestAutenticada,
@@ -201,19 +156,11 @@ export async function listarVentas(
   }
 }
 
-// ==========================================
-// CONSULTAR VENTA POR ID
-// GET /api/ventas/:id
-// ==========================================
-
 export async function consultarVenta(
   req: RequestAutenticada,
   res: Response,
 ): Promise<void> {
   try {
-    // ======================================
-    // VALIDAR ID
-    // ======================================
 
     const idVenta = obtenerIdVenta(req.params.id);
 
@@ -225,15 +172,7 @@ export async function consultarVenta(
       return;
     }
 
-    // ======================================
-    // CONSULTAR VENTA
-    // ======================================
-
     const resultado = await obtenerVentaPorId(idVenta);
-
-    // ======================================
-    // RESPUESTA
-    // ======================================
 
     res.status(200).json(resultado);
   } catch (error) {

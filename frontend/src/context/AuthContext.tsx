@@ -19,20 +19,12 @@ import type {
 
 import { AuthContext } from "./auth.context";
 
-// ==========================================
-// TIPOS Y CONSTANTES
-// ==========================================
-
 interface Sesion {
   token: string;
   usuario: UsuarioAutenticado;
 }
 
 const CLAVE_SESION = "frizalia_sesion";
-
-// ==========================================
-// ALMACENAMIENTO
-// ==========================================
 
 function limpiarAlmacenamiento() {
   localStorage.removeItem(CLAVE_SESION);
@@ -69,10 +61,6 @@ function obtenerSesionGuardada(): Sesion | null {
   }
 }
 
-// ==========================================
-// PROVEEDOR DE AUTENTICACIÓN
-// ==========================================
-
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [sesion, setSesion] = useState<Sesion | null>(obtenerSesionGuardada);
 
@@ -87,10 +75,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // una sesión recién iniciada.
   const versionSesion = useRef(0);
 
-  // ==========================================
-  // CERRAR SESIÓN
-  // ==========================================
-
   const cerrarSesion = useCallback(() => {
     // Invalidar verificaciones anteriores
     versionSesion.current += 1;
@@ -101,10 +85,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setErrorSesion(null);
     setVerificando(false);
   }, []);
-
-  // ==========================================
-  // VERIFICAR SESIÓN GUARDADA
-  // ==========================================
 
   const verificarSesion = useCallback(async () => {
     const versionActual = ++versionSesion.current;
@@ -157,10 +137,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      // ======================================
-      // ERROR 401: TOKEN INVÁLIDO O EXPIRADO
-      // ======================================
-
       if (error instanceof ErrorHTTP && error.status === 401) {
         limpiarAlmacenamiento();
 
@@ -169,10 +145,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         return;
       }
-
-      // ======================================
-      // OTROS ERRORES
-      // ======================================
 
       const mensaje =
         error instanceof Error
@@ -191,10 +163,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [cerrarSesion]);
 
-  // ==========================================
-  // VERIFICACIÓN INICIAL
-  // ==========================================
-
   useEffect(() => {
     // Ejecutar la verificación de forma asíncrona
     // para evitar actualizaciones síncronas
@@ -212,10 +180,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       versionSesion.current += 1;
     };
   }, [verificarSesion]);
-
-  // ==========================================
-  // GUARDAR SESIÓN
-  // ==========================================
 
   function guardarSesion(respuesta: LoginRespuesta, recordarme: boolean) {
     // Verificar acceso administrativo
@@ -245,9 +209,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setVerificando(false);
   }
 
-  // ==========================================
-  // CONTEXTO
-  // ==========================================
+  function actualizarUsuario(usuario: UsuarioAutenticado) {
+    // No restaurar una sesión cerrada mientras se guardaba el perfil.
+    if (!sesion || obtenerSesionGuardada()?.token !== sesion.token) return;
+    guardarSesion(
+      { mensaje: "Perfil actualizado", token: sesion.token, usuario },
+      Boolean(localStorage.getItem(CLAVE_SESION)),
+    );
+  }
 
   return (
     <AuthContext.Provider
@@ -262,6 +231,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         verificando,
         errorSesion,
         guardarSesion,
+        actualizarUsuario,
         cerrarSesion,
         reintentarVerificacion: verificarSesion,
       }}

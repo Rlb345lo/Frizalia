@@ -1,9 +1,5 @@
 const API_URL = "http://localhost:3000/api/dashboard";
 
-// ==========================================
-// TIPOS DE DATOS
-// ==========================================
-
 export interface ProductoStockBajo {
   id: number;
   nombre: string;
@@ -53,10 +49,6 @@ interface RespuestaDashboard {
   mensaje: string;
   datos: ResumenDashboard;
 }
-
-// ==========================================
-// CONSULTAR RESUMEN DEL DASHBOARD
-// ==========================================
 
 export async function obtenerResumenDashboard(
   token: string,

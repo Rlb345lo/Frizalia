@@ -12,17 +12,9 @@ import {
 
 import { useAuth } from "../hooks/useAuth";
 
-// ==========================================
-// PÁGINA DE INICIO DE SESIÓN
-// ==========================================
-
 export default function LoginPage() {
   const navigate = useNavigate();
   const { guardarSesion } = useAuth();
-
-  // ==========================================
-  // ESTADOS DEL FORMULARIO
-  // ==========================================
 
   const [correo, setCorreo] = useState("");
   const [contrasena, setContrasena] = useState("");
@@ -33,10 +25,6 @@ export default function LoginPage() {
 
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState("");
-
-  // ==========================================
-  // INICIAR SESIÓN
-  // ==========================================
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -82,20 +70,10 @@ export default function LoginPage() {
     }
   }
 
-  // ==========================================
-  // INTERFAZ
-  // ==========================================
-
   return (
     <main className="flex min-h-screen items-center justify-center bg-frizalia-cream px-4 py-8 lg:px-8">
-      {/* ======================================
-          CONTENEDOR PRINCIPAL
-      ====================================== */}
 
       <div className="grid w-full max-w-6xl overflow-hidden rounded-[30px] bg-white shadow-2xl lg:min-h-[650px] lg:grid-cols-2">
-        {/* ======================================
-            PANEL IZQUIERDO - FRIZALIA
-        ====================================== */}
 
         <div className="relative hidden overflow-hidden bg-frizalia-pink lg:block">
           <img
@@ -104,10 +82,6 @@ export default function LoginPage() {
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
         </div>
-
-        {/* ======================================
-            PANEL DERECHO - FORMULARIO
-        ====================================== */}
 
         <div className="flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-14">
           {/* ENCABEZADO */}
@@ -124,10 +98,6 @@ export default function LoginPage() {
               Accede al sistema administrativo
             </p>
           </div>
-
-          {/* ======================================
-              FORMULARIO
-          ====================================== */}
 
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* CORREO ELECTRÓNICO */}
@@ -211,10 +181,6 @@ export default function LoginPage() {
               </div>
             </div>
 
-            {/* ======================================
-                RECORDARME Y RECUPERAR
-            ====================================== */}
-
             <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
               <label className="flex cursor-pointer items-center gap-2 text-frizalia-text">
                 <input
@@ -225,18 +191,7 @@ export default function LoginPage() {
                 />
                 Recordarme
               </label>
-
-              <Link
-                to="/recuperar-contrasena"
-                className="font-medium text-frizalia-danger transition hover:underline"
-              >
-                ¿Olvidaste tu contraseña?
-              </Link>
             </div>
-
-            {/* ======================================
-                MENSAJES DE ERROR
-            ====================================== */}
 
             {error && (
               <div
@@ -247,10 +202,6 @@ export default function LoginPage() {
               </div>
             )}
 
-            {/* ======================================
-                BOTÓN INICIAR SESIÓN
-            ====================================== */}
-
             <button
               type="submit"
               disabled={cargando}
@@ -259,10 +210,6 @@ export default function LoginPage() {
               {cargando ? "Verificando credenciales..." : "Iniciar sesión"}
             </button>
           </form>
-
-          {/* ======================================
-              REGISTRARSE
-          ====================================== */}
 
           <p className="mt-7 text-center text-sm text-frizalia-muted">
             ¿No tienes una cuenta?{" "}
@@ -274,18 +221,6 @@ export default function LoginPage() {
             </Link>
           </p>
 
-          {/* ======================================
-              PIE DE PÁGINA
-          ====================================== */}
-
-          <div className="mt-9 border-t border-frizalia-soft-pink pt-6 text-center">
-            <Link
-              to="/terminos"
-              className="text-sm text-frizalia-muted underline transition hover:text-frizalia-text"
-            >
-              Términos y condiciones
-            </Link>
-          </div>
         </div>
       </div>
     </main>

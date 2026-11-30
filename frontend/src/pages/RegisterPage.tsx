@@ -37,7 +37,7 @@ export default function RegisterPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-frizalia-cream px-4 py-8 lg:px-8">
-      <div className="grid w-full max-w-6xl overflow-hidden rounded-[30px] bg-white shadow-2xl lg:grid-cols-2">
+      <div className="grid w-full max-w-6xl overflow-hidden rounded-[30px] bg-white shadow-2xl lg:min-h-[650px] lg:grid-cols-2">
         <div className="relative hidden overflow-hidden bg-frizalia-pink lg:block">
           <img src={imagenFrizalia} alt="Frizalia - Paletería y Heladería" className="absolute inset-0 h-full w-full object-cover object-center" />
         </div>

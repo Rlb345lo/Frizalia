@@ -39,10 +39,6 @@ import type {
   ProductoSolicitado,
 } from "../types/solicitudes.js";
 
-// ==========================================
-// ERRORES DEL MÓDULO DE SOLICITUDES
-// ==========================================
-
 export class ErrorSolicitud extends Error {
   constructor(
     public estado: number,
@@ -52,10 +48,6 @@ export class ErrorSolicitud extends Error {
     this.name = "ErrorSolicitud";
   }
 }
-
-// ==========================================
-// VALIDAR PRODUCTOS SOLICITADOS
-// ==========================================
 
 function validarProductos(productos: unknown): ProductoSolicitado[] {
   if (!Array.isArray(productos) || productos.length === 0) {
@@ -104,10 +96,6 @@ function validarProductos(productos: unknown): ProductoSolicitado[] {
 
   return productosValidados;
 }
-
-// ==========================================
-// CREAR SOLICITUD
-// ==========================================
 
 export async function crearSolicitud(idUsuario: number, datos: CrearSolicitud) {
   if (!Number.isSafeInteger(idUsuario) || idUsuario <= 0) {
@@ -169,10 +157,6 @@ export async function crearSolicitud(idUsuario: number, datos: CrearSolicitud) {
   };
 }
 
-// ==========================================
-// CONSULTAR PEDIDOS DEL CLIENTE
-// ==========================================
-
 export async function obtenerMisSolicitudes(idUsuario: number) {
   // Verificar identificador del usuario
   if (!Number.isSafeInteger(idUsuario) || idUsuario <= 0) {
@@ -191,10 +175,6 @@ export async function obtenerMisSolicitudes(idUsuario: number) {
     solicitudes,
   };
 }
-
-// ==========================================
-// CONSULTAR UN PEDIDO INDIVIDUAL
-// ==========================================
 
 export async function obtenerSolicitudPorId(
   idUsuario: number,
@@ -230,11 +210,6 @@ export async function obtenerSolicitudPorId(
   };
 }
 
-// ==========================================
-// CONSULTAR TODAS LAS SOLICITUDES
-// ADMINISTRADOR Y EMPLEADO
-// ==========================================
-
 export async function obtenerTodasLasSolicitudes() {
   // Consultar todos los pedidos registrados
   const solicitudes = await listarTodasLasSolicitudes();
@@ -245,11 +220,6 @@ export async function obtenerTodasLasSolicitudes() {
     solicitudes,
   };
 }
-
-// ==========================================
-// ACEPTAR SOLICITUD
-// ADMINISTRADOR Y EMPLEADO
-// ==========================================
 
 export async function aceptarSolicitud(
   idSolicitud: number,
@@ -302,11 +272,6 @@ export async function aceptarSolicitud(
     estado: "ACEPTADA" as const,
   };
 }
-
-// ==========================================
-// RECHAZAR SOLICITUD
-// ADMINISTRADOR Y EMPLEADO
-// ==========================================
 
 export async function rechazarSolicitud(
   idSolicitud: number,
@@ -370,11 +335,6 @@ export async function rechazarSolicitud(
   };
 }
 
-// ==========================================
-// ACTUALIZAR ESTADO DE PREPARACIÓN
-// ADMINISTRADOR Y EMPLEADO
-// ==========================================
-
 export async function actualizarEstadoPreparacion(
   idSolicitud: number,
   nuevoEstado: unknown,
@@ -436,19 +396,11 @@ export async function actualizarEstadoPreparacion(
   };
 }
 
-// ==========================================
-// SOLICITAR CANCELACIÓN DE UN PEDIDO
-// CLIENTE
-// ==========================================
-
 export async function solicitarCancelacion(
   idUsuario: number,
   idSolicitud: number,
   motivoCancelacion: unknown,
 ) {
-  // ======================================
-  // VALIDAR USUARIO AUTENTICADO
-  // ======================================
 
   if (!Number.isSafeInteger(idUsuario) || idUsuario <= 0) {
     throw new ErrorSolicitud(
@@ -457,20 +409,12 @@ export async function solicitarCancelacion(
     );
   }
 
-  // ======================================
-  // VALIDAR IDENTIFICADOR DEL PEDIDO
-  // ======================================
-
   if (!Number.isSafeInteger(idSolicitud) || idSolicitud <= 0) {
     throw new ErrorSolicitud(
       400,
       "El identificador de la solicitud no es válido",
     );
   }
-
-  // ======================================
-  // VALIDAR MOTIVO DE CANCELACIÓN
-  // ======================================
 
   if (typeof motivoCancelacion !== "string") {
     throw new ErrorSolicitud(400, "Debes indicar un motivo de cancelación");
@@ -488,10 +432,6 @@ export async function solicitarCancelacion(
       "El motivo de cancelación no puede superar los 1000 caracteres",
     );
   }
-
-  // ======================================
-  // REGISTRAR SOLICITUD DE CANCELACIÓN
-  // ======================================
 
   try {
     await solicitarCancelacionEnBD(idSolicitud, idUsuario, motivo);
@@ -522,10 +462,6 @@ export async function solicitarCancelacion(
     throw error;
   }
 
-  // ======================================
-  // RESPUESTA DEL SERVICIO
-  // ======================================
-
   return {
     mensaje: "Cancelación solicitada correctamente",
     id_solicitud: idSolicitud,
@@ -534,18 +470,10 @@ export async function solicitarCancelacion(
   };
 }
 
-// ==========================================
-// APROBAR CANCELACIÓN DE UN PEDIDO
-// ADMINISTRADOR / EMPLEADO
-// ==========================================
-
 export async function aprobarCancelacion(
   idSolicitud: number,
   idUsuarioPersonal: number,
 ) {
-  // ======================================
-  // VALIDAR IDENTIFICADOR DEL PEDIDO
-  // ======================================
 
   if (!Number.isSafeInteger(idSolicitud) || idSolicitud <= 0) {
     throw new ErrorSolicitud(
@@ -554,20 +482,12 @@ export async function aprobarCancelacion(
     );
   }
 
-  // ======================================
-  // VALIDAR USUARIO DEL PERSONAL
-  // ======================================
-
   if (!Number.isSafeInteger(idUsuarioPersonal) || idUsuarioPersonal <= 0) {
     throw new ErrorSolicitud(
       401,
       "Debes iniciar sesión para aprobar una cancelación",
     );
   }
-
-  // ======================================
-  // APROBAR CANCELACIÓN EN LA BASE DE DATOS
-  // ======================================
 
   try {
     await aprobarCancelacionEnBD(idSolicitud, idUsuarioPersonal);
@@ -594,10 +514,6 @@ export async function aprobarCancelacion(
     throw error;
   }
 
-  // ======================================
-  // RESPUESTA DEL SERVICIO
-  // ======================================
-
   return {
     mensaje: "Cancelación aprobada correctamente",
     id_solicitud: idSolicitud,
@@ -606,18 +522,10 @@ export async function aprobarCancelacion(
   };
 }
 
-// ==========================================
-// RECHAZAR CANCELACIÓN DE UN PEDIDO
-// ADMINISTRADOR / EMPLEADO
-// ==========================================
-
 export async function rechazarCancelacion(
   idSolicitud: number,
   idUsuarioPersonal: number,
 ) {
-  // ======================================
-  // VALIDAR IDENTIFICADOR DEL PEDIDO
-  // ======================================
 
   if (!Number.isSafeInteger(idSolicitud) || idSolicitud <= 0) {
     throw new ErrorSolicitud(
@@ -626,20 +534,12 @@ export async function rechazarCancelacion(
     );
   }
 
-  // ======================================
-  // VALIDAR USUARIO DEL PERSONAL
-  // ======================================
-
   if (!Number.isSafeInteger(idUsuarioPersonal) || idUsuarioPersonal <= 0) {
     throw new ErrorSolicitud(
       401,
       "Debes iniciar sesión para rechazar una cancelación",
     );
   }
-
-  // ======================================
-  // RECHAZAR CANCELACIÓN EN MYSQL
-  // ======================================
 
   try {
     await rechazarCancelacionEnBD(idSolicitud);
@@ -666,20 +566,12 @@ export async function rechazarCancelacion(
     throw error;
   }
 
-  // ======================================
-  // RESPUESTA DEL SERVICIO
-  // ======================================
-
   return {
     mensaje: "Cancelación rechazada correctamente",
     id_solicitud: idSolicitud,
     estado_cancelacion: "RECHAZADA" as const,
   };
 }
-
-// ==========================================
-// UTILIDADES MONETARIAS PARA COBRO
-// ==========================================
 
 const MAXIMO_CENTAVOS_COBRO = 9_999_999_999;
 
@@ -704,11 +596,6 @@ function decimalSolicitudACentavos(valor: string): number {
 function centavosCobroADecimal(centavos: number): string {
   return (centavos / 100).toFixed(2);
 }
-
-// ==========================================
-// COBRAR Y ENTREGAR SOLICITUD
-// ADMINISTRADOR / EMPLEADO AUTORIZADO
-// ==========================================
 
 export async function cobrarSolicitud(
   idSolicitud: number,

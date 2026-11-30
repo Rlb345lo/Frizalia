@@ -1,4 +1,3 @@
-
 import type { RowDataPacket, ResultSetHeader } from "mysql2";
 import { pool } from "../config/database.js";
 import type { Usuario } from "../types/auth.js";
@@ -6,9 +5,6 @@ import type { Usuario } from "../types/auth.js";
 // Representa un registro obtenido de MySQL
 type UsuarioRow = Usuario & RowDataPacket;
 
-// ==========================================
-// BUSCAR USUARIO POR CORREO
-// ==========================================
 export async function buscarUsuarioPorCorreo(
   correo: string
 ): Promise<Usuario | null> {
@@ -23,9 +19,6 @@ export async function buscarUsuarioPorCorreo(
   return rows[0] ?? null;
 }
 
-// ==========================================
-// BUSCAR USUARIO POR ID
-// ==========================================
 export async function buscarUsuarioPorId(
   id: number
 ): Promise<Usuario | null> {
@@ -40,9 +33,6 @@ export async function buscarUsuarioPorId(
   return rows[0] ?? null;
 }
 
-// ==========================================
-// REGISTRAR NUEVO CLIENTE
-// ==========================================
 export async function crearCliente(
   nombre: string,
   correo: string,
@@ -73,4 +63,13 @@ export async function crearAdministrador(
   );
 
   return resultado.insertId;
+}
+
+export async function actualizarCuenta(id: number, nombre: string, correo: string, telefono: string | null, hashAnterior: string, hashNuevo: string): Promise<boolean> {
+  const [resultado] = await pool.execute<ResultSetHeader>(
+    `UPDATE usuarios SET nombre = ?, correo = ?, telefono = ?, password_hash = ?
+     WHERE id_usuario = ? AND activo = 1 AND password_hash = ?`,
+    [nombre, correo, telefono, hashNuevo, id, hashAnterior],
+  );
+  return resultado.affectedRows === 1;
 }

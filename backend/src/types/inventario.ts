@@ -1,11 +1,3 @@
-// ==========================================
-// TIPOS DEL MÓDULO DE INVENTARIO
-// ==========================================
-
-// ==========================================
-// PRODUCTOS
-// ==========================================
-
 export interface ProductoInventario {
   id_producto: number;
   id_categoria: number;
@@ -20,20 +12,12 @@ export interface ProductoInventario {
   categoria: string;
 }
 
-// ==========================================
-// CATEGORÍAS
-// ==========================================
-
 export interface CategoriaInventario {
   id_categoria: number;
   nombre: string;
   descripcion: string | null;
   activa: number;
 }
-
-// ==========================================
-// REGISTRAR PRODUCTO
-// ==========================================
 
 export interface NuevoProducto {
   id_categoria: number;
@@ -47,10 +31,6 @@ export interface NuevoProducto {
   disponible?: boolean;
 }
 
-// ==========================================
-// ACTUALIZAR PRODUCTO
-// ==========================================
-
 export interface ActualizarProducto {
   id_categoria?: number;
   nombre?: string;
@@ -61,10 +41,6 @@ export interface ActualizarProducto {
   imagen_url?: string | null;
   disponible?: boolean;
 }
-
-// ==========================================
-// MOVIMIENTOS DE INVENTARIO
-// ==========================================
 
 export type TipoMovimientoInventario = "ENTRADA" | "SALIDA" | "AJUSTE";
 
@@ -85,10 +61,6 @@ export interface MovimientoInventario {
   motivo: string;
   fecha_movimiento: string;
 }
-
-// ==========================================
-// NUEVO: REABASTECIMIENTO MÚLTIPLE
-// ==========================================
 
 // Producto seleccionado para reabastecer.
 export interface ProductoReabastecimiento {

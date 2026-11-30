@@ -1,4 +1,3 @@
-
 import { Router } from "express";
 
 import {
@@ -18,16 +17,8 @@ import {
 
 const router = Router();
 
-// ==========================================
-// SEGURIDAD
-// ==========================================
-
 router.use(verificarToken);
 router.use(verificarAdministrador);
-
-// ==========================================
-// RUTAS DE REPORTES
-// ==========================================
 
 router.get("/ventas", reporteVentasController);
 

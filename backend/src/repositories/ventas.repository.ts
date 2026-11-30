@@ -12,10 +12,6 @@ import type {
   VentaConDetalles,
 } from "../types/ventas.js";
 
-// ==========================================
-// TIPOS INTERNOS
-// ==========================================
-
 export interface ProductoParaVenta extends RowDataPacket {
   id_producto: number;
   nombre: string;
@@ -29,17 +25,9 @@ type VentaRow = Venta & RowDataPacket;
 
 type DetalleVentaRow = DetalleVentaProducto & RowDataPacket;
 
-// ==========================================
-// OBTENER CONEXION PARA TRANSACCIONES
-// ==========================================
-
 export async function obtenerConexionVentas(): Promise<PoolConnection> {
   return pool.getConnection();
 }
-
-// ==========================================
-// CONSULTAR Y BLOQUEAR PRODUCTO
-// ==========================================
 
 export async function consultarProductoParaVenta(
   idProducto: number,
@@ -64,10 +52,6 @@ export async function consultarProductoParaVenta(
   return filas[0] ?? null;
 }
 
-// ==========================================
-// DESCONTAR STOCK DE UNA VENTA
-// ==========================================
-
 export async function descontarStockVenta(
   idProducto: number,
   cantidad: number,
@@ -87,10 +71,6 @@ export async function descontarStockVenta(
 
   return resultado.affectedRows === 1;
 }
-
-// ==========================================
-// REGISTRAR NUEVA VENTA
-// ==========================================
 
 export async function insertarVenta(
   idCaja: number,
@@ -132,10 +112,6 @@ export async function insertarVenta(
   return resultado.insertId;
 }
 
-// ==========================================
-// REGISTRAR DETALLE DE VENTA
-// ==========================================
-
 export async function insertarDetalleVenta(
   idVenta: number,
   idProducto: number,
@@ -161,10 +137,6 @@ export async function insertarDetalleVenta(
   return resultado.insertId;
 }
 
-// ==========================================
-// REGISTRAR SALIDA DE INVENTARIO
-// ==========================================
-
 export async function registrarSalidaInventarioVenta(
   idProducto: number,
   idUsuario: number,
@@ -189,10 +161,6 @@ export async function registrarSalidaInventarioVenta(
 
   return resultado.insertId;
 }
-
-// ==========================================
-// REGISTRAR INGRESO DE EFECTIVO EN CAJA
-// ==========================================
 
 export async function registrarIngresoCajaVenta(
   idCaja: number,
@@ -226,10 +194,6 @@ export async function registrarIngresoCajaVenta(
   return resultado.insertId;
 }
 
-// ==========================================
-// CONSULTAR VENTA POR ID
-// ==========================================
-
 export async function consultarVentaPorId(
   idVenta: number,
   conexion?: PoolConnection,
@@ -262,10 +226,6 @@ export async function consultarVentaPorId(
   return filas[0] ?? null;
 }
 
-// ==========================================
-// CONSULTAR DETALLES DE UNA VENTA
-// ==========================================
-
 export async function consultarDetallesVenta(
   idVenta: number,
   conexion?: PoolConnection,
@@ -295,10 +255,6 @@ export async function consultarDetallesVenta(
   return filas;
 }
 
-// ==========================================
-// CONSULTAR VENTA COMPLETA
-// ==========================================
-
 export async function consultarVentaCompleta(
   idVenta: number,
   conexion?: PoolConnection,
@@ -316,10 +272,6 @@ export async function consultarVentaCompleta(
     detalles,
   };
 }
-
-// ==========================================
-// CONSULTAR HISTORIAL DE VENTAS
-// ==========================================
 
 export async function listarHistorialVentas(): Promise<HistorialVentas> {
   const [filas] = await pool.query<VentaRow[]>(

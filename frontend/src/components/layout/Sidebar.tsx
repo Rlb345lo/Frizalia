@@ -11,7 +11,6 @@ import {
   ClipboardList,
   ChartNoAxesCombined,
   UserRound,
-  Settings,
   LogOut,
   PanelLeftClose,
   PanelLeftOpen,
@@ -19,10 +18,6 @@ import {
 
 import logoFrizalia from "../../assets/logo_frizalia.png";
 import { useAuth } from "../../hooks/useAuth";
-
-// ==========================================
-// TIPOS
-// ==========================================
 
 interface OpcionMenu {
   nombre: string;
@@ -42,16 +37,8 @@ interface TooltipActivo {
   left: number;
 }
 
-// ==========================================
-// CONSTANTES
-// ==========================================
-
 const CLAVE_SIDEBAR = "frizalia_sidebar";
 const RETRASO_TOOLTIP = 900;
-
-// ==========================================
-// OPCIONES DEL MENÚ
-// ==========================================
 
 const menuPrincipal: OpcionMenu[] = [
   {
@@ -99,43 +86,21 @@ const menuSecundario: OpcionMenu[] = [
     icono: UserRound,
     descripcion: "Consultar información de tu cuenta",
   },
-  {
-    nombre: "Configuración",
-    ruta: "/configuracion",
-    icono: Settings,
-    descripcion: "Preferencias del sistema",
-  },
 ];
-
-// ==========================================
-// COMPONENTE SIDEBAR
-// ==========================================
 
 export default function Sidebar() {
   const navigate = useNavigate();
   const { usuario, cerrarSesion } = useAuth();
 
-  // ==========================================
-  // ESTADO DEL SIDEBAR
-  // ==========================================
-
   const [expandido, setExpandido] = useState(() => {
     return localStorage.getItem(CLAVE_SIDEBAR) !== "cerrado";
   });
-
-  // ==========================================
-  // ESTADO DEL TOOLTIP
-  // ==========================================
 
   const [tooltip, setTooltip] = useState<TooltipActivo | null>(null);
 
   const temporizadorTooltip = useRef<ReturnType<typeof setTimeout> | null>(
     null,
   );
-
-  // ==========================================
-  // LIMPIAR TEMPORIZADOR
-  // ==========================================
 
   function cancelarTemporizador() {
     if (temporizadorTooltip.current !== null) {
@@ -148,10 +113,6 @@ export default function Sidebar() {
     cancelarTemporizador();
     setTooltip(null);
   }
-
-  // ==========================================
-  // MOSTRAR TOOLTIP
-  // ==========================================
 
   function mostrarTooltip(
     elemento: HTMLElement,
@@ -184,10 +145,6 @@ export default function Sidebar() {
     }, RETRASO_TOOLTIP);
   }
 
-  // ==========================================
-  // LIMPIEZA AL DESMONTAR
-  // ==========================================
-
   useEffect(() => {
     return () => {
       if (temporizadorTooltip.current !== null) {
@@ -195,10 +152,6 @@ export default function Sidebar() {
       }
     };
   }, []);
-
-  // ==========================================
-  // EXPANDIR / CONTRAER
-  // ==========================================
 
   function alternarSidebar() {
     ocultarTooltip();
@@ -210,19 +163,11 @@ export default function Sidebar() {
     localStorage.setItem(CLAVE_SIDEBAR, nuevoEstado ? "abierto" : "cerrado");
   }
 
-  // ==========================================
-  // CERRAR SESIÓN
-  // ==========================================
-
   function handleCerrarSesion() {
     ocultarTooltip();
     cerrarSesion();
     navigate("/login", { replace: true });
   }
-
-  // ==========================================
-  // ENLACES REUTILIZABLES
-  // ==========================================
 
   function renderizarEnlace(opcion: OpcionMenu) {
     const Icono = opcion.icono;
@@ -269,10 +214,6 @@ export default function Sidebar() {
     );
   }
 
-  // ==========================================
-  // INTERFAZ
-  // ==========================================
-
   return (
     <>
       <aside
@@ -280,9 +221,6 @@ export default function Sidebar() {
           expandido ? "w-64" : "w-[76px]"
         }`}
       >
-        {/* ======================================
-            LOGO OFICIAL Y BOTÓN PLEGABLE
-        ====================================== */}
 
         <div
           className={`flex items-center border-b border-frizalia-soft-pink py-4 ${
@@ -334,10 +272,6 @@ export default function Sidebar() {
           </button>
         </div>
 
-        {/* ======================================
-            NAVEGACIÓN
-        ====================================== */}
-
         <nav
           aria-label="Navegación administrativa"
           className="flex-1 space-y-6 overflow-y-auto px-3 py-5"
@@ -368,10 +302,6 @@ export default function Sidebar() {
             </div>
           </div>
         </nav>
-
-        {/* ======================================
-            USUARIO Y CERRAR SESIÓN
-        ====================================== */}
 
         <div className="border-t border-frizalia-soft-pink p-3">
           {/* INFORMACIÓN DEL USUARIO */}
@@ -436,10 +366,6 @@ export default function Sidebar() {
           </button>
         </div>
       </aside>
-
-      {/* ======================================
-          TOOLTIP FLOTANTE
-      ====================================== */}
 
       {!expandido &&
         tooltip &&

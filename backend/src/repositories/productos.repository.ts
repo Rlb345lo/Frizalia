@@ -6,10 +6,6 @@ import { pool } from "../config/database.js";
 
 import type { NuevoProducto, ActualizarProducto } from "../types/inventario.js";
 
-// ==========================================
-// TIPOS
-// ==========================================
-
 export interface Producto extends RowDataPacket {
   id_producto: number;
   id_categoria: number;
@@ -23,10 +19,6 @@ export interface Producto extends RowDataPacket {
   disponible: number;
   categoria: string;
 }
-
-// ==========================================
-// CONSULTA BASE DE PRODUCTOS
-// ==========================================
 
 const consultaProductos = `
   SELECT
@@ -46,10 +38,6 @@ const consultaProductos = `
     ON p.id_categoria = c.id_categoria
 `;
 
-// ==========================================
-// LISTAR TODOS LOS PRODUCTOS
-// ==========================================
-
 export async function listarProductos(): Promise<Producto[]> {
   const [productos] = await pool.query<Producto[]>(`
     ${consultaProductos}
@@ -58,10 +46,6 @@ export async function listarProductos(): Promise<Producto[]> {
 
   return productos;
 }
-
-// ==========================================
-// BUSCAR PRODUCTO POR ID
-// ==========================================
 
 export async function buscarProductoPorId(
   idProducto: number,
@@ -77,10 +61,6 @@ export async function buscarProductoPorId(
 
   return productos[0] ?? null;
 }
-
-// ==========================================
-// CREAR NUEVO PRODUCTO
-// ==========================================
 
 export async function crearProducto(
   datos: NuevoProducto,
@@ -116,10 +96,6 @@ export async function crearProducto(
 
   return resultado.insertId;
 }
-
-// ==========================================
-// ACTUALIZAR PRODUCTO
-// ==========================================
 
 export async function actualizarProducto(
   idProducto: number,

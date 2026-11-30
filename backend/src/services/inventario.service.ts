@@ -19,10 +19,6 @@ import {
 
 import { categoriaEstaActiva } from "../repositories/categorias.repository.js";
 
-// ==========================================
-// TIPOS DE RESULTADO
-// ==========================================
-
 export interface ResultadoCrearProducto {
   id_producto: number;
   mensaje: string;
@@ -41,10 +37,6 @@ export interface ResultadoMovimientoInventario {
   stock_actual: number;
   mensaje: string;
 }
-
-// ==========================================
-// NUEVO: REABASTECIMIENTO MÚLTIPLE
-// ==========================================
 
 export interface ProductoReabastecimiento {
   id_producto: number;
@@ -74,10 +66,6 @@ export interface ResultadoReabastecimientoMultiple {
 const MAX_PRODUCTOS_POR_LOTE = 100;
 const MAX_STOCK = 2147483647;
 
-// ==========================================
-// ERRORES CONTROLADOS
-// ==========================================
-
 export class ErrorInventario extends Error {
   constructor(
     mensaje: string,
@@ -87,10 +75,6 @@ export class ErrorInventario extends Error {
     this.name = "ErrorInventario";
   }
 }
-
-// ==========================================
-// REGISTRAR PRODUCTO
-// ==========================================
 
 export async function registrarProductoInventario(
   datos: NuevoProducto,
@@ -154,10 +138,6 @@ export async function registrarProductoInventario(
   }
 }
 
-// ==========================================
-// EDITAR PRODUCTO
-// ==========================================
-
 export async function editarProductoInventario(
   idProducto: number,
   datos: ActualizarProducto,
@@ -194,10 +174,6 @@ export async function editarProductoInventario(
   };
 }
 
-// ==========================================
-// REGISTRAR MOVIMIENTO DE INVENTARIO
-// ==========================================
-
 export async function registrarMovimientoInventario(
   datos: NuevoMovimientoInventario,
   idUsuario: number,
@@ -226,10 +202,6 @@ export async function registrarMovimientoInventario(
 
     let stockActual = stockAnterior;
 
-    // ======================================
-    // VALIDAR DATOS DEL MOVIMIENTO
-    // ======================================
-
     if (
       !Number.isSafeInteger(idUsuario) ||
       idUsuario <= 0 ||
@@ -247,10 +219,6 @@ export async function registrarMovimientoInventario(
         400,
       );
     }
-
-    // ======================================
-    // CALCULAR NUEVO STOCK
-    // ======================================
 
     switch (datos.tipo) {
       case "ENTRADA":
@@ -298,10 +266,6 @@ export async function registrarMovimientoInventario(
       );
     }
 
-    // ======================================
-    // ACTUALIZAR EXISTENCIAS
-    // ======================================
-
     await conexion.execute(
       `
         UPDATE productos
@@ -310,10 +274,6 @@ export async function registrarMovimientoInventario(
       `,
       [stockActual, datos.id_producto],
     );
-
-    // ======================================
-    // REGISTRAR MOVIMIENTO EN HISTORIAL
-    // ======================================
 
     const idMovimiento = await insertarMovimientoInventario(
       {
@@ -326,10 +286,6 @@ export async function registrarMovimientoInventario(
       },
       conexion,
     );
-
-    // ======================================
-    // CONFIRMAR TRANSACCIÓN
-    // ======================================
 
     await conexion.commit();
 
@@ -353,10 +309,6 @@ export async function registrarMovimientoInventario(
     conexion.release();
   }
 }
-
-// ==========================================
-// NUEVO: VALIDAR REABASTECIMIENTO MÚLTIPLE
-// ==========================================
 
 function validarReabastecimientoMultiple(
   datos: NuevoReabastecimientoMultiple,
@@ -433,17 +385,10 @@ function validarReabastecimientoMultiple(
   }
 }
 
-// ==========================================
-// NUEVO: REGISTRAR REABASTECIMIENTO MÚLTIPLE
-// ==========================================
-
 export async function registrarReabastecimientoMultiple(
   datos: NuevoReabastecimientoMultiple,
   idUsuario: number,
 ): Promise<ResultadoReabastecimientoMultiple> {
-  // ========================================
-  // 1. VALIDAR ANTES DE ABRIR LA TRANSACCIÓN
-  // ========================================
 
   validarReabastecimientoMultiple(datos, idUsuario);
 
@@ -462,20 +407,10 @@ export async function registrarReabastecimientoMultiple(
   let unidadesAgregadas = 0;
 
   try {
-    // ======================================
-    // 2. INICIAR TRANSACCIÓN
-    // ======================================
 
     await conexion.beginTransaction();
 
-    // ======================================
-    // 3. RECORRER PRODUCTOS SELECCIONADOS
-    // ======================================
-
     for (const producto of productosOrdenados) {
-      // ====================================
-      // 3.1 BLOQUEAR PRODUCTO
-      // ====================================
 
       const [productos] = await conexion.execute<RowDataPacket[]>(
         `
@@ -494,10 +429,6 @@ export async function registrarReabastecimientoMultiple(
         );
       }
 
-      // ====================================
-      // 3.2 CALCULAR NUEVO STOCK
-      // ====================================
-
       const stockAnterior = Number(productos[0].stock);
 
       const stockActual = stockAnterior + producto.cantidad;
@@ -513,10 +444,6 @@ export async function registrarReabastecimientoMultiple(
         );
       }
 
-      // ====================================
-      // 3.3 ACTUALIZAR EXISTENCIAS
-      // ====================================
-
       await conexion.execute(
         `
           UPDATE productos
@@ -525,10 +452,6 @@ export async function registrarReabastecimientoMultiple(
         `,
         [stockActual, producto.id_producto],
       );
-
-      // ====================================
-      // 3.4 REGISTRAR EN EL HISTORIAL
-      // ====================================
 
       const idMovimiento = await insertarMovimientoInventario(
         {
@@ -542,10 +465,6 @@ export async function registrarReabastecimientoMultiple(
         conexion,
       );
 
-      // ====================================
-      // 3.5 GUARDAR RESULTADO
-      // ====================================
-
       movimientos.push({
         id_movimiento: idMovimiento,
         id_producto: producto.id_producto,
@@ -557,10 +476,6 @@ export async function registrarReabastecimientoMultiple(
       unidadesAgregadas += producto.cantidad;
     }
 
-    // ======================================
-    // 4. CONFIRMAR TODOS LOS CAMBIOS
-    // ======================================
-
     await conexion.commit();
 
     return {
@@ -570,9 +485,6 @@ export async function registrarReabastecimientoMultiple(
       movimientos,
     };
   } catch (error) {
-    // ======================================
-    // 5. CANCELAR TODO SI ALGO FALLA
-    // ======================================
 
     try {
       await conexion.rollback();
@@ -585,9 +497,6 @@ export async function registrarReabastecimientoMultiple(
 
     throw error;
   } finally {
-    // ======================================
-    // 6. LIBERAR CONEXIÓN
-    // ======================================
 
     conexion.release();
   }

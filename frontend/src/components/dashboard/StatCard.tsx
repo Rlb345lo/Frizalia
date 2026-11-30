@@ -1,9 +1,5 @@
 import type { LucideIcon } from "lucide-react";
 
-// ==========================================
-// TIPOS
-// ==========================================
-
 export type StatCardColor = "rosa" | "amarillo" | "verde" | "azul";
 
 interface StatCardProps {
@@ -13,10 +9,6 @@ interface StatCardProps {
   color?: StatCardColor;
   descripcion?: string;
 }
-
-// ==========================================
-// COLORES
-// ==========================================
 
 const estilosColor: Record<
   StatCardColor,
@@ -42,10 +34,6 @@ const estilosColor: Record<
     icono: "text-blue-700",
   },
 };
-
-// ==========================================
-// COMPONENTE STAT CARD
-// ==========================================
 
 export default function StatCard({
   titulo,

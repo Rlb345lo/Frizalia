@@ -10,10 +10,6 @@ import type {
   ProductoInventario,
 } from "../../types/inventario";
 
-// ==========================================
-// PROPIEDADES
-// ==========================================
-
 interface EditarProductoModalProps {
   producto: ProductoInventario;
   categorias: CategoriaInventario[];
@@ -21,10 +17,6 @@ interface EditarProductoModalProps {
   onCerrar: () => void;
   onProductoActualizado: () => void | Promise<void>;
 }
-
-// ==========================================
-// FORMULARIO
-// ==========================================
 
 interface FormularioEditarProducto {
   nombre: string;
@@ -50,10 +42,6 @@ function obtenerFormularioInicial(
   };
 }
 
-// ==========================================
-// COMPONENTE
-// ==========================================
-
 export default function EditarProductoModal({
   producto,
   categorias,
@@ -61,9 +49,6 @@ export default function EditarProductoModal({
   onCerrar,
   onProductoActualizado,
 }: EditarProductoModalProps) {
-  // ========================================
-  // ESTADOS
-  // ========================================
 
   const [formulario, setFormulario] = useState<FormularioEditarProducto>(() =>
     obtenerFormularioInicial(producto),
@@ -72,10 +57,6 @@ export default function EditarProductoModal({
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [guardadoConfirmado, setGuardadoConfirmado] = useState(false);
-
-  // ========================================
-  // VALIDACIONES
-  // ========================================
 
   const nombre = formulario.nombre.trim();
   const idCategoria = Number(formulario.id_categoria);
@@ -100,10 +81,6 @@ export default function EditarProductoModal({
     Number.isInteger(stockMinimo) &&
     stockMinimo >= 0;
 
-  // ========================================
-  // DETECTAR CAMBIOS
-  // ========================================
-
   const hayCambios =
     nombre !== producto.nombre ||
     idCategoria !== producto.id_categoria ||
@@ -116,10 +93,6 @@ export default function EditarProductoModal({
 
   const puedeGuardar =
     formularioValido && hayCambios && !guardando && !guardadoConfirmado;
-
-  // ========================================
-  // ACTUALIZAR CAMPOS
-  // ========================================
 
   function actualizarCampo(
     campo: keyof FormularioEditarProducto,
@@ -137,18 +110,10 @@ export default function EditarProductoModal({
     }
   }
 
-  // ========================================
-  // CERRAR MODAL
-  // ========================================
-
   function cerrarModal() {
     if (guardando) return;
     onCerrar();
   }
-
-  // ========================================
-  // GUARDAR CAMBIOS
-  // ========================================
 
   async function guardarCambios(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
@@ -192,10 +157,6 @@ export default function EditarProductoModal({
       setGuardando(false);
     }
   }
-
-  // ========================================
-  // INTERFAZ
-  // ========================================
 
   return (
     <div

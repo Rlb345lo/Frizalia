@@ -8,10 +8,6 @@ import type {
   NuevoProducto,
 } from "../../types/inventario";
 
-// ==========================================
-// PROPIEDADES DEL MODAL
-// ==========================================
-
 interface NuevoProductoModalProps {
   abierto: boolean;
   categorias: CategoriaInventario[];
@@ -19,10 +15,6 @@ interface NuevoProductoModalProps {
   onCerrar: () => void;
   onProductoCreado: () => void | Promise<void>;
 }
-
-// ==========================================
-// FORMULARIO
-// ==========================================
 
 interface FormularioProducto {
   nombre: string;
@@ -48,10 +40,6 @@ function crearFormularioInicial(): FormularioProducto {
   };
 }
 
-// ==========================================
-// COMPONENTE
-// ==========================================
-
 export default function NuevoProductoModal({
   abierto,
   categorias,
@@ -59,9 +47,6 @@ export default function NuevoProductoModal({
   onCerrar,
   onProductoCreado,
 }: NuevoProductoModalProps) {
-  // ========================================
-  // ESTADOS
-  // ========================================
 
   const [formulario, setFormulario] = useState<FormularioProducto>(
     crearFormularioInicial,
@@ -69,10 +54,6 @@ export default function NuevoProductoModal({
 
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  // ========================================
-  // VALIDACIÓN EN TIEMPO REAL
-  // ========================================
 
   const precio = Number(formulario.precio);
   const stock = Number(formulario.stock);
@@ -96,10 +77,6 @@ export default function NuevoProductoModal({
     Number.isInteger(stockMinimo) &&
     stockMinimo >= 0;
 
-  // ========================================
-  // ACTUALIZAR CAMPOS
-  // ========================================
-
   function actualizarCampo(
     campo: keyof FormularioProducto,
     valor: string | boolean,
@@ -114,10 +91,6 @@ export default function NuevoProductoModal({
     }
   }
 
-  // ========================================
-  // CERRAR MODAL
-  // ========================================
-
   function cerrarModal() {
     if (guardando) return;
 
@@ -125,10 +98,6 @@ export default function NuevoProductoModal({
     setError(null);
     onCerrar();
   }
-
-  // ========================================
-  // GUARDAR PRODUCTO
-  // ========================================
 
   async function guardarProducto(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
@@ -175,15 +144,7 @@ export default function NuevoProductoModal({
     }
   }
 
-  // ========================================
-  // NO MOSTRAR SI ESTÁ CERRADO
-  // ========================================
-
   if (!abierto) return null;
-
-  // ========================================
-  // INTERFAZ
-  // ========================================
 
   return (
     <div
@@ -196,9 +157,6 @@ export default function NuevoProductoModal({
         aria-labelledby="nuevo-producto-titulo"
         className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-frizalia-soft-pink bg-white shadow-xl"
       >
-        {/* ======================================
-            ENCABEZADO
-        ====================================== */}
 
         <div className="flex items-start justify-between gap-4 border-b border-frizalia-soft-pink p-6">
           <div className="flex items-center gap-3">
@@ -230,10 +188,6 @@ export default function NuevoProductoModal({
             <X size={20} />
           </button>
         </div>
-
-        {/* ======================================
-            FORMULARIO
-        ====================================== */}
 
         <form
           onSubmit={(evento) => void guardarProducto(evento)}
@@ -457,10 +411,6 @@ export default function NuevoProductoModal({
               sistema generará automáticamente un movimiento de entrada.
             </p>
           </div>
-
-          {/* ======================================
-              BOTONES
-          ====================================== */}
 
           <div className="flex flex-wrap justify-end gap-3 border-t border-frizalia-soft-pink bg-white p-5">
             <button

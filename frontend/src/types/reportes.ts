@@ -1,8 +1,3 @@
-
- // ==========================================
- // TIPOS GENERALES
- // ==========================================
-
 export type TipoReporte =
   | "ventas"
   | "inventario"
@@ -18,10 +13,6 @@ export interface RespuestaReporte<T> {
   mensaje: string;
   datos: T;
 }
-
-// ==========================================
-// REPORTE DE VENTAS
-// ==========================================
 
 export interface ResumenReporteVentas {
   total_ventas: number;
@@ -77,10 +68,6 @@ export interface ReporteVentas {
   ventas: VentaReporte[];
 }
 
-// ==========================================
-// REPORTE DE INVENTARIO
-// ==========================================
-
 export interface ResumenReporteInventario {
   total_productos: number;
   productos_activos: number;
@@ -126,10 +113,6 @@ export interface ReporteInventario {
   productos: ProductoInventarioReporte[];
   movimientos: MovimientoInventarioReporte[];
 }
-
-// ==========================================
-// REPORTE DE CAJA
-// ==========================================
 
 export interface ResumenReporteCaja {
   total_cajas: number;
@@ -178,10 +161,6 @@ export interface ReporteCaja {
   cajas: CajaReporte[];
   movimientos: MovimientoCajaReporte[];
 }
-
-// ==========================================
-// REPORTE DE SOLICITUDES
-// ==========================================
 
 export type EstadoSolicitudReporte =
   | "PENDIENTE"
@@ -239,10 +218,6 @@ export interface ReporteSolicitudes {
   solicitudes_por_estado: SolicitudesPorEstadoReporte[];
   solicitudes: SolicitudReporte[];
 }
-
-// ==========================================
-// RELACION ENTRE TIPOS DE REPORTES
-// ==========================================
 
 export interface ReportesPorTipo {
   ventas: ReporteVentas;

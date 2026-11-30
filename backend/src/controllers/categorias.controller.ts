@@ -5,10 +5,6 @@ import {
   listarCategoriasActivas,
 } from "../repositories/categorias.repository.js";
 
-// ==========================================
-// OBTENER TODAS LAS CATEGORÍAS
-// ==========================================
-
 export async function obtenerCategorias(
   _req: Request,
   res: Response,
@@ -25,10 +21,6 @@ export async function obtenerCategorias(
     });
   }
 }
-
-// ==========================================
-// OBTENER CATEGORÍAS ACTIVAS
-// ==========================================
 
 export async function obtenerCategoriasActivas(
   _req: Request,

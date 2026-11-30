@@ -2,10 +2,6 @@ import type { Request, Response } from "express";
 
 import { obtenerResumenDashboard } from "../repositories/dashboard.repository.js";
 
-// ==========================================
-// OBTENER RESUMEN DEL DASHBOARD
-// ==========================================
-
 export async function obtenerResumen(
   _req: Request,
   res: Response,

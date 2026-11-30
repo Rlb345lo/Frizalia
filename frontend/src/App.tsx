@@ -1,7 +1,7 @@
-
 import { Navigate, Route, Routes } from "react-router";
 import type { ReactNode } from "react";
 
+import PerfilPage from "./pages/PerfilPage";
 import RegisterPage from "./pages/RegisterPage";
 import LoginPage from "./pages/LoginPage";
 import DashboardPage from "./pages/DashboardPage";
@@ -14,17 +14,9 @@ import ReportesPage from "./pages/ReportesPage";
 import AdminLayout from "./components/layout/AdminLayout";
 import { useAuth } from "./hooks/useAuth";
 
-// ==========================================
-// PROPIEDADES DE RUTA PROTEGIDA
-// ==========================================
-
 interface RutaProtegidaProps {
   children: ReactNode;
 }
-
-// ==========================================
-// RUTA PROTEGIDA
-// ==========================================
 
 function RutaProtegida({ children }: RutaProtegidaProps) {
   const { autenticado, verificando, errorSesion, reintentarVerificacion } =
@@ -76,10 +68,6 @@ function RutaProtegida({ children }: RutaProtegidaProps) {
   return <>{children}</>;
 }
 
-// ==========================================
-// APLICACION
-// ==========================================
-
 function App() {
   return (
     <Routes>
@@ -93,77 +81,13 @@ function App() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/registro" element={<RegisterPage />} />
 
-      {/* DASHBOARD */}
-      <Route
-        path="/dashboard"
-        element={
-          <RutaProtegida>
-            <AdminLayout>
-              <DashboardPage />
-            </AdminLayout>
-          </RutaProtegida>
-        }
-      />
-
-      {/* INVENTARIO */}
-      <Route
-        path="/inventario"
-        element={
-          <RutaProtegida>
-            <AdminLayout>
-              <InventarioPage />
-            </AdminLayout>
-          </RutaProtegida>
-        }
-      />
-
-      {/* CAJA */}
-      <Route
-        path="/caja"
-        element={
-          <RutaProtegida>
-            <AdminLayout>
-              <CajaPage />
-            </AdminLayout>
-          </RutaProtegida>
-        }
-      />
-
-      {/* VENTAS */}
-      <Route
-        path="/ventas"
-        element={
-          <RutaProtegida>
-            <AdminLayout>
-              <VentasPage />
-            </AdminLayout>
-          </RutaProtegida>
-        }
-      />
-
-      {/* SOLICITUDES */}
-      <Route
-        path="/solicitudes"
-        element={
-          <RutaProtegida>
-            <AdminLayout>
-              <SolicitudesPage />
-            </AdminLayout>
-          </RutaProtegida>
-        }
-      />
-
-      {/* REPORTES */}
-      <Route
-        path="/reportes"
-        element={
-          <RutaProtegida>
-            <AdminLayout>
-              <ReportesPage />
-            </AdminLayout>
-          </RutaProtegida>
-        }
-      />
+      {([
+        ["/dashboard", DashboardPage], ["/inventario", InventarioPage],
+        ["/caja", CajaPage], ["/ventas", VentasPage],
+        ["/solicitudes", SolicitudesPage], ["/reportes", ReportesPage], ["/perfil", PerfilPage],
+      ] as const).map(([ruta, Pagina]) => (
+        <Route key={ruta} path={ruta} element={<RutaProtegida><AdminLayout><Pagina /></AdminLayout></RutaProtegida>} />
+      ))}
 
       {/* RUTAS DESCONOCIDAS */}
       <Route

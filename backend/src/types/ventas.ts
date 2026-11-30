@@ -1,25 +1,9 @@
-// ==========================================
-// TIPOS DEL MODULO DE VENTAS
-// ==========================================
-
-// ==========================================
-// METODOS DE PAGO
-// ==========================================
-
 export type MetodoPagoVenta = "EFECTIVO" | "TARJETA";
-
-// ==========================================
-// PRODUCTO EN EL CARRITO
-// ==========================================
 
 export interface ProductoCarritoVenta {
   id_producto: number;
   cantidad: number;
 }
-
-// ==========================================
-// REGISTRAR NUEVA VENTA
-// ==========================================
 
 export interface NuevaVenta {
   productos: ProductoCarritoVenta[];
@@ -29,10 +13,6 @@ export interface NuevaVenta {
   // Para tarjeta, el backend utilizara el total.
   monto_recibido?: number;
 }
-
-// ==========================================
-// VENTA REGISTRADA EN MYSQL
-// ==========================================
 
 export interface Venta {
   id_venta: number;
@@ -47,10 +27,6 @@ export interface Venta {
   fecha_venta: string;
 }
 
-// ==========================================
-// DETALLE DE VENTA
-// ==========================================
-
 export interface DetalleVenta {
   id_detalle_venta: number;
   id_venta: number;
@@ -60,18 +36,10 @@ export interface DetalleVenta {
   subtotal: string;
 }
 
-// ==========================================
-// DETALLE DE VENTA CON PRODUCTO
-// ==========================================
-
 export interface DetalleVentaProducto extends DetalleVenta {
   producto: string;
   presentacion: string | null;
 }
-
-// ==========================================
-// PRODUCTO VALIDADO PARA UNA VENTA
-// ==========================================
 
 export interface ProductoValidadoVenta {
   id_producto: number;
@@ -82,28 +50,16 @@ export interface ProductoValidadoVenta {
   subtotal: string;
 }
 
-// ==========================================
-// RESULTADO AL REGISTRAR UNA VENTA
-// ==========================================
-
 export interface ResultadoRegistroVenta {
   mensaje: string;
   venta: Venta;
   detalles: DetalleVentaProducto[];
 }
 
-// ==========================================
-// VENTA CON SUS DETALLES
-// ==========================================
-
 export interface VentaConDetalles {
   venta: Venta;
   detalles: DetalleVentaProducto[];
 }
-
-// ==========================================
-// HISTORIAL DE VENTAS
-// ==========================================
 
 export interface HistorialVentas {
   ventas: Venta[];

@@ -1,4 +1,3 @@
-
 import type {
   Request,
   Response,
@@ -12,10 +11,6 @@ import {
 import type {
   RequestAutenticada,
 } from "./auth.middleware.js";
-
-// ==========================================
-// VERIFICAR CLIENTE ACTIVO
-// ==========================================
 
 export async function verificarClienteActivo(
   req: Request,
@@ -73,11 +68,6 @@ export async function verificarClienteActivo(
     });
   }
 }
-
-// ==========================================
-// VERIFICAR PERSONAL ACTIVO
-// ADMINISTRADOR O EMPLEADO
-// ==========================================
 
 export async function verificarPersonalActivo(
   req: Request,

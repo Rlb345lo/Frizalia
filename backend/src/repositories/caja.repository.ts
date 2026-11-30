@@ -1,4 +1,3 @@
-
 import type {
   PoolConnection,
   ResultSetHeader,
@@ -12,10 +11,6 @@ import type {
   Caja,
   MovimientoCaja,
 } from "../types/caja.js";
-
-// ==========================================
-// TIPOS INTERNOS DEL REPOSITORIO
-// ==========================================
 
 type CajaRow = Caja & RowDataPacket;
 
@@ -37,10 +32,6 @@ interface BloqueoCajaRow extends RowDataPacket {
 interface LiberacionBloqueoRow extends RowDataPacket {
   liberado: number | null;
 }
-
-// ==========================================
-// CAMPOS PARA CONSULTAR CAJAS
-// ==========================================
 
 const CAMPOS_CAJA = `
   id_caja,
@@ -65,18 +56,10 @@ const CAMPOS_CAJA = `
   observaciones
 `;
 
-// ==========================================
-// OBTENER CONEXION PARA TRANSACCIONES
-// ==========================================
-
 export async function obtenerConexionCaja():
   Promise<PoolConnection> {
   return pool.getConnection();
 }
-
-// ==========================================
-// BLOQUEO PARA EVITAR APERTURAS SIMULTANEAS
-// ==========================================
 
 const NOMBRE_BLOQUEO = "frizalia_apertura_caja";
 
@@ -108,10 +91,6 @@ export async function liberarBloqueoAperturaCaja(
   }
 }
 
-// ==========================================
-// CONSULTAR CAJA ABIERTA
-// ==========================================
-
 export async function consultarCajaAbierta(
   conexion?: PoolConnection,
 ): Promise<Caja | null> {
@@ -129,10 +108,6 @@ export async function consultarCajaAbierta(
 
   return filas[0] ?? null;
 }
-
-// ==========================================
-// CONSULTAR CAJA POR ID
-// ==========================================
 
 export async function consultarCajaPorId(
   idCaja: number,
@@ -156,10 +131,6 @@ export async function consultarCajaPorId(
   return filas[0] ?? null;
 }
 
-// ==========================================
-// REGISTRAR APERTURA DE CAJA
-// ==========================================
-
 export async function crearAperturaCaja(
   idUsuario: number,
   fondoInicial: number,
@@ -180,10 +151,6 @@ export async function crearAperturaCaja(
 
   return resultado.insertId;
 }
-
-// ==========================================
-// CONSULTAR TOTALES DE MOVIMIENTOS
-// ==========================================
 
 export async function consultarTotalesCaja(
   idCaja: number,
@@ -229,10 +196,6 @@ export async function consultarTotalesCaja(
   };
 }
 
-// ==========================================
-// LISTAR MOVIMIENTOS DE UNA CAJA
-// ==========================================
-
 export async function listarMovimientosCaja(
   idCaja: number,
   conexion?: PoolConnection,
@@ -269,10 +232,6 @@ export async function listarMovimientosCaja(
 
   return filas;
 }
-
-// ==========================================
-// REGISTRAR CIERRE DE CAJA
-// ==========================================
 
 export async function actualizarCierreCaja(
   idCaja: number,
@@ -313,10 +272,6 @@ export async function actualizarCierreCaja(
   return resultado.affectedRows === 1;
 }
 
-// ==========================================
-// CONSULTAR HISTORIAL DE CAJAS
-// ==========================================
-
 export async function listarHistorialCajas():
   Promise<Caja[]> {
   const [filas] = await pool.query<CajaRow[]>(
@@ -331,10 +286,6 @@ export async function listarHistorialCajas():
 
   return filas;
 }
-
-// ==========================================
-// CONTAR CAJAS REGISTRADAS
-// ==========================================
 
 export async function contarCajas(): Promise<number> {
   const [filas] = await pool.query<ConteoCajasRow[]>(

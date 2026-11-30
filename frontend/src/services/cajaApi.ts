@@ -9,10 +9,6 @@ import type {
 
 const API_URL = "http://localhost:3000/api/caja";
 
-// ==========================================
-// PROCESAR ERRORES DEL BACKEND
-// ==========================================
-
 interface RespuestaError {
   mensaje?: string;
   errores?: string[];
@@ -35,20 +31,12 @@ async function procesarRespuesta<T>(respuesta: Response): Promise<T> {
   return datos as T;
 }
 
-// ==========================================
-// HEADERS CON TOKEN
-// ==========================================
-
 function obtenerHeaders(token: string): HeadersInit {
   return {
     "Content-Type": "application/json",
     Authorization: `Bearer ${token}`,
   };
 }
-
-// ==========================================
-// CONSULTAR CAJA ACTUAL
-// ==========================================
 
 export async function obtenerCajaActual(
   token: string,
@@ -59,10 +47,6 @@ export async function obtenerCajaActual(
 
   return procesarRespuesta<ResumenCaja | null>(respuesta);
 }
-
-// ==========================================
-// ABRIR CAJA
-// ==========================================
 
 export async function abrirCaja(
   datos: AbrirCaja,
@@ -76,10 +60,6 @@ export async function abrirCaja(
 
   return procesarRespuesta<RespuestaAperturaCaja>(respuesta);
 }
-
-// ==========================================
-// CERRAR CAJA
-// ==========================================
 
 export async function cerrarCaja(
   idCaja: number,
@@ -95,10 +75,6 @@ export async function cerrarCaja(
   return procesarRespuesta<RespuestaCierreCaja>(respuesta);
 }
 
-// ==========================================
-// CONSULTAR RESUMEN POR ID
-// ==========================================
-
 export async function obtenerResumenCaja(
   idCaja: number,
   token: string,
@@ -109,10 +85,6 @@ export async function obtenerResumenCaja(
 
   return procesarRespuesta<ResumenCaja>(respuesta);
 }
-
-// ==========================================
-// CONSULTAR HISTORIAL
-// ==========================================
 
 export async function obtenerHistorialCajas(
   token: string,

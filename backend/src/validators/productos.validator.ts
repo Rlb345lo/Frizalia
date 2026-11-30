@@ -1,9 +1,5 @@
 import type { NuevoProducto, ActualizarProducto } from "../types/inventario.js";
 
-// ==========================================
-// TIPOS DE RESULTADO
-// ==========================================
-
 type ResultadoValidacion<T> =
   | {
       valido: true;
@@ -13,10 +9,6 @@ type ResultadoValidacion<T> =
       valido: false;
       errores: string[];
     };
-
-// ==========================================
-// FUNCIONES AUXILIARES
-// ==========================================
 
 function esObjeto(valor: unknown): valor is Record<string, unknown> {
   return typeof valor === "object" && valor !== null && !Array.isArray(valor);
@@ -53,10 +45,6 @@ function esPrecioValido(valor: unknown): valor is number {
     Math.abs(valor * 100 - Math.round(valor * 100)) < 1e-7
   );
 }
-
-// ==========================================
-// VALIDAR NUEVO PRODUCTO
-// ==========================================
 
 export function validarNuevoProducto(
   entrada: unknown,
@@ -153,10 +141,6 @@ export function validarNuevoProducto(
     },
   };
 }
-
-// ==========================================
-// VALIDAR ACTUALIZACIÓN DE PRODUCTO
-// ==========================================
 
 export function validarActualizacionProducto(
   entrada: unknown,

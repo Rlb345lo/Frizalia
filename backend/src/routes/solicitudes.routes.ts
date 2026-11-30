@@ -21,15 +21,7 @@ import {
   cobrarSolicitudController,
 } from "../controllers/solicitudes.controller.js";
 
-// ==========================================
-// CONFIGURAR ROUTER
-// ==========================================
-
 const router = Router();
-
-// ==========================================
-// CREAR UNA SOLICITUD
-// ==========================================
 
 router.post(
   "/",
@@ -38,21 +30,12 @@ router.post(
   crearSolicitudController,
 );
 
-// ==========================================
-// CONSULTAR MIS PEDIDOS
-// ==========================================
-
 router.get(
   "/mis-pedidos",
   verificarToken,
   verificarClienteActivo,
   obtenerMisSolicitudesController,
 );
-
-// ==========================================
-// CONSULTAR TODAS LAS SOLICITUDES
-// ADMINISTRADOR Y EMPLEADO
-// ==========================================
 
 router.get(
   "/admin/todas",
@@ -61,20 +44,12 @@ router.get(
   obtenerTodasLasSolicitudesController,
 );
 
-// ==========================================
-// ACEPTAR SOLICITUD
-// ==========================================
-
 router.patch(
   "/admin/:id/aceptar",
   verificarToken,
   verificarPersonalActivo,
   aceptarSolicitudController,
 );
-
-// ==========================================
-// RECHAZAR SOLICITUD
-// ==========================================
 
 router.patch(
   "/admin/:id/rechazar",
@@ -83,21 +58,12 @@ router.patch(
   rechazarSolicitudController,
 );
 
-// ==========================================
-// APROBAR CANCELACIÓN DE PEDIDO
-// ADMINISTRADOR / EMPLEADO
-// ==========================================
-
 router.patch(
   "/admin/:id/aprobar-cancelacion",
   verificarToken,
   verificarPersonalActivo,
   aprobarCancelacionController,
 );
-
-// ==========================================
-// ACTUALIZAR ESTADO DE PREPARACIÓN
-// ==========================================
 
 router.patch(
   "/admin/:id/estado",
@@ -106,21 +72,12 @@ router.patch(
   actualizarEstadoPreparacionController,
 );
 
-// ==========================================
-// SOLICITAR CANCELACIÓN
-// CLIENTE
-// ==========================================
-
 router.patch(
   "/:id/solicitar-cancelacion",
   verificarToken,
   verificarClienteActivo,
   solicitarCancelacionController,
 );
-
-// ==========================================
-// CONSULTAR UN PEDIDO INDIVIDUAL
-// ==========================================
 
 router.get(
   "/:id",
@@ -129,22 +86,12 @@ router.get(
   obtenerSolicitudPorIdController,
 );
 
-// ==========================================
-// RECHAZAR CANCELACIÓN DE PEDIDO
-// ADMINISTRADOR / EMPLEADO
-// ==========================================
-
 router.patch(
   "/admin/:id/rechazar-cancelacion",
   verificarToken,
   verificarPersonalActivo,
   rechazarCancelacionController,
 );
-
-// ==========================================
-// COBRAR Y ENTREGAR SOLICITUD
-// ADMINISTRADOR / EMPLEADO
-// ==========================================
 
 router.post(
   "/admin/:id/cobrar",

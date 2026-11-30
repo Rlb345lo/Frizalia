@@ -1,11 +1,3 @@
-// ==========================================
-// TIPOS DEL MÓDULO DE INVENTARIO
-// ==========================================
-
-// ==========================================
-// PRODUCTOS
-// ==========================================
-
 export interface ProductoInventario {
   id_producto: number;
   id_categoria: number;
@@ -20,20 +12,12 @@ export interface ProductoInventario {
   categoria: string;
 }
 
-// ==========================================
-// CATEGORÍAS
-// ==========================================
-
 export interface CategoriaInventario {
   id_categoria: number;
   nombre: string;
   descripcion: string | null;
   activa: number;
 }
-
-// ==========================================
-// MOVIMIENTOS DE INVENTARIO
-// ==========================================
 
 export type TipoMovimientoInventario = "ENTRADA" | "SALIDA" | "AJUSTE";
 
@@ -49,10 +33,6 @@ export interface MovimientoInventario {
   fecha_movimiento: string;
 }
 
-// ==========================================
-// REGISTRAR PRODUCTO
-// ==========================================
-
 export interface NuevoProducto {
   id_categoria: number;
   nombre: string;
@@ -65,10 +45,6 @@ export interface NuevoProducto {
   disponible?: boolean;
 }
 
-// ==========================================
-// ACTUALIZAR PRODUCTO
-// ==========================================
-
 export interface ActualizarProducto {
   id_categoria?: number;
   nombre?: string;
@@ -79,10 +55,6 @@ export interface ActualizarProducto {
   imagen_url?: string | null;
   disponible?: boolean;
 }
-
-// ==========================================
-// REGISTRAR MOVIMIENTO
-// ==========================================
 
 export interface NuevoMovimientoInventario {
   id_producto: number;
@@ -99,10 +71,6 @@ export interface ResultadoMovimientoInventario {
   stock_actual: number;
   mensaje: string;
 }
-
-// ==========================================
-// REABASTECIMIENTO MÚLTIPLE
-// ==========================================
 
 // Producto y cantidad que se desea agregar.
 
