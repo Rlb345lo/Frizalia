@@ -1,17 +1,8 @@
--- FRIZALIA | Instalación inicial de la base de datos
--- Compatible con MySQL 8.4 (estructura exportada desde 8.4.13).
--- Ejecutar únicamente en una instalación nueva, sin tablas existentes.
--- No contiene DROP, usuarios, contraseñas ni transacciones de prueba.
--- Crear las cuentas y los productos desde la aplicación después de importar.
-
-SET NAMES utf8mb4;
-CREATE DATABASE IF NOT EXISTS `frizalia_db`
-  DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+-- Frizalia: instalación limpia (MySQL 8.4)
+CREATE DATABASE IF NOT EXISTS `frizalia_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE `frizalia_db`;
+SET NAMES utf8mb4;
 
--- 1. Estructura: tablas ordenadas según sus dependencias.
-
--- 1.1. usuarios
 CREATE TABLE `usuarios` (
   `id_usuario` int NOT NULL AUTO_INCREMENT,
   `nombre` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -25,7 +16,6 @@ CREATE TABLE `usuarios` (
   UNIQUE KEY `correo` (`correo`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 1.2. categorias
 CREATE TABLE `categorias` (
   `id_categoria` int NOT NULL AUTO_INCREMENT,
   `nombre` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -35,7 +25,6 @@ CREATE TABLE `categorias` (
   UNIQUE KEY `nombre` (`nombre`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 1.3. productos
 CREATE TABLE `productos` (
   `id_producto` int NOT NULL AUTO_INCREMENT,
   `id_categoria` int NOT NULL,
@@ -55,7 +44,6 @@ CREATE TABLE `productos` (
   CONSTRAINT `chk_producto_stock` CHECK ((`stock` >= 0))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 1.4. cajas
 CREATE TABLE `cajas` (
   `id_caja` int NOT NULL AUTO_INCREMENT,
   `id_usuario_apertura` int NOT NULL,
@@ -76,7 +64,6 @@ CREATE TABLE `cajas` (
   CONSTRAINT `chk_cajas_fondo_inicial` CHECK ((`fondo_inicial` >= 0))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 1.5. solicitudes
 CREATE TABLE `solicitudes` (
   `id_solicitud` int NOT NULL AUTO_INCREMENT,
   `id_usuario` int NOT NULL,
@@ -98,24 +85,6 @@ CREATE TABLE `solicitudes` (
   CONSTRAINT `chk_solicitud_total` CHECK ((`total` >= 0))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 1.6. detalle_solicitud
-CREATE TABLE `detalle_solicitud` (
-  `id_detalle` int NOT NULL AUTO_INCREMENT,
-  `id_solicitud` int NOT NULL,
-  `id_producto` int NOT NULL,
-  `cantidad` int NOT NULL,
-  `precio_unitario` decimal(10,2) NOT NULL,
-  `subtotal` decimal(10,2) GENERATED ALWAYS AS ((`cantidad` * `precio_unitario`)) STORED,
-  PRIMARY KEY (`id_detalle`),
-  KEY `fk_detalle_solicitud` (`id_solicitud`),
-  KEY `fk_detalle_producto` (`id_producto`),
-  CONSTRAINT `fk_detalle_producto` FOREIGN KEY (`id_producto`) REFERENCES `productos` (`id_producto`),
-  CONSTRAINT `fk_detalle_solicitud` FOREIGN KEY (`id_solicitud`) REFERENCES `solicitudes` (`id_solicitud`),
-  CONSTRAINT `chk_detalle_cantidad` CHECK ((`cantidad` > 0)),
-  CONSTRAINT `chk_detalle_precio` CHECK ((`precio_unitario` >= 0))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- 1.7. ventas
 CREATE TABLE `ventas` (
   `id_venta` int NOT NULL AUTO_INCREMENT,
   `id_caja` int NOT NULL,
@@ -140,7 +109,22 @@ CREATE TABLE `ventas` (
   CONSTRAINT `chk_ventas_total` CHECK ((`total` >= 0))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 1.8. detalle_venta
+CREATE TABLE `detalle_solicitud` (
+  `id_detalle` int NOT NULL AUTO_INCREMENT,
+  `id_solicitud` int NOT NULL,
+  `id_producto` int NOT NULL,
+  `cantidad` int NOT NULL,
+  `precio_unitario` decimal(10,2) NOT NULL,
+  `subtotal` decimal(10,2) GENERATED ALWAYS AS ((`cantidad` * `precio_unitario`)) STORED,
+  PRIMARY KEY (`id_detalle`),
+  KEY `fk_detalle_solicitud` (`id_solicitud`),
+  KEY `fk_detalle_producto` (`id_producto`),
+  CONSTRAINT `fk_detalle_producto` FOREIGN KEY (`id_producto`) REFERENCES `productos` (`id_producto`),
+  CONSTRAINT `fk_detalle_solicitud` FOREIGN KEY (`id_solicitud`) REFERENCES `solicitudes` (`id_solicitud`),
+  CONSTRAINT `chk_detalle_cantidad` CHECK ((`cantidad` > 0)),
+  CONSTRAINT `chk_detalle_precio` CHECK ((`precio_unitario` >= 0))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE `detalle_venta` (
   `id_detalle_venta` int NOT NULL AUTO_INCREMENT,
   `id_venta` int NOT NULL,
@@ -158,27 +142,6 @@ CREATE TABLE `detalle_venta` (
   CONSTRAINT `chk_detalle_venta_subtotal` CHECK ((`subtotal` >= 0))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 1.9. movimientos_inventario
-CREATE TABLE `movimientos_inventario` (
-  `id_movimiento` int NOT NULL AUTO_INCREMENT,
-  `id_producto` int NOT NULL,
-  `id_usuario` int NOT NULL,
-  `id_solicitud` int DEFAULT NULL,
-  `tipo` enum('ENTRADA','SALIDA','AJUSTE') COLLATE utf8mb4_unicode_ci NOT NULL,
-  `cantidad` int NOT NULL,
-  `motivo` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `fecha_movimiento` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id_movimiento`),
-  KEY `fk_movimiento_producto` (`id_producto`),
-  KEY `fk_movimiento_usuario` (`id_usuario`),
-  KEY `fk_movimiento_solicitud` (`id_solicitud`),
-  CONSTRAINT `fk_movimiento_producto` FOREIGN KEY (`id_producto`) REFERENCES `productos` (`id_producto`),
-  CONSTRAINT `fk_movimiento_solicitud` FOREIGN KEY (`id_solicitud`) REFERENCES `solicitudes` (`id_solicitud`),
-  CONSTRAINT `fk_movimiento_usuario` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`),
-  CONSTRAINT `chk_movimiento_cantidad` CHECK ((`cantidad` > 0))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- 1.10. movimientos_caja
 CREATE TABLE `movimientos_caja` (
   `id_movimiento_caja` int NOT NULL AUTO_INCREMENT,
   `id_caja` int NOT NULL,
@@ -200,15 +163,46 @@ CREATE TABLE `movimientos_caja` (
   CONSTRAINT `chk_mov_caja_monto` CHECK ((`monto` > 0))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 2. Datos iniciales: categorías del catálogo.
-START TRANSACTION;
-INSERT INTO `categorias` (`id_categoria`, `nombre`, `descripcion`, `activa`) VALUES
-  (1, 'Paletas', 'Paletas de agua y de leche', 1),
-  (2, 'Helados', 'Helados de diferentes sabores', 1),
-  (3, 'Nieves', 'Nieves de frutas y sabores naturales', 1),
-  (4, 'Pasteles', 'Pasteles fríos y helados', 1),
-  (5, 'Bebidas', 'Bebidas frías y refrescantes', 1),
-  (6, 'Otros', 'Otros productos de la nevería', 1);
-COMMIT;
+CREATE TABLE `movimientos_inventario` (
+  `id_movimiento` int NOT NULL AUTO_INCREMENT,
+  `id_producto` int NOT NULL,
+  `id_usuario` int NOT NULL,
+  `id_solicitud` int DEFAULT NULL,
+  `tipo` enum('ENTRADA','SALIDA','AJUSTE') COLLATE utf8mb4_unicode_ci NOT NULL,
+  `cantidad` int NOT NULL,
+  `motivo` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fecha_movimiento` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id_movimiento`),
+  KEY `fk_movimiento_producto` (`id_producto`),
+  KEY `fk_movimiento_usuario` (`id_usuario`),
+  KEY `fk_movimiento_solicitud` (`id_solicitud`),
+  CONSTRAINT `fk_movimiento_producto` FOREIGN KEY (`id_producto`) REFERENCES `productos` (`id_producto`),
+  CONSTRAINT `fk_movimiento_solicitud` FOREIGN KEY (`id_solicitud`) REFERENCES `solicitudes` (`id_solicitud`),
+  CONSTRAINT `fk_movimiento_usuario` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`),
+  CONSTRAINT `chk_movimiento_cantidad` CHECK ((`cantidad` > 0))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Fin de la instalación. Las demás tablas comienzan vacías.
+CREATE TABLE `favoritos` (
+  `id_favorito` int NOT NULL AUTO_INCREMENT,
+  `id_usuario` int NOT NULL,
+  `id_producto` int NOT NULL,
+  `origen` enum('MANUAL','AUTOMATICO') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'MANUAL',
+  `activo` tinyint(1) NOT NULL DEFAULT '1',
+  `fecha_creacion` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `fecha_actualizacion` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id_favorito`),
+  UNIQUE KEY `uq_favoritos_usuario_producto` (`id_usuario`,`id_producto`),
+  KEY `fk_favoritos_producto` (`id_producto`),
+  CONSTRAINT `fk_favoritos_producto` FOREIGN KEY (`id_producto`) REFERENCES `productos` (`id_producto`) ON DELETE CASCADE,
+  CONSTRAINT `fk_favoritos_usuario` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`) ON DELETE CASCADE,
+  CONSTRAINT `chk_favoritos_activo` CHECK ((`activo` in (0,1)))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Categorías iniciales
+INSERT INTO `categorias` (`id_categoria`, `nombre`, `descripcion`, `activa`) VALUES
+(1, 'Paletas', 'Paletas de agua y de leche', 1),
+(2, 'Helados', 'Helados de diferentes sabores', 1),
+(3, 'Nieves', 'Nieves de frutas y sabores naturales', 1),
+(4, 'Pasteles', 'Pasteles fríos y helados', 1),
+(5, 'Bebidas', 'Bebidas frías y refrescantes', 1),
+(6, 'Otros', 'Otros productos de la nevería', 1);

@@ -1,2 +1,15 @@
+# Repositorio móvil independiente
 /movile/
+
+# Archivos de compilación
 *.tsbuildinfo
+
+# Respaldos y exportaciones temporales
+/database/*_backup*.sql
+/database/*_nuevo*.sql
+/database/*_prueba*.sql
+
+# Variables privadas
+.env
+.env.*
+!.env.example
